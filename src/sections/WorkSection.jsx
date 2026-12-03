@@ -24,8 +24,8 @@ const SLOT = {
 }
 
 const arrowBtn =
-  'grid place-items-center rounded-full border-0 bg-[#ebebe9] p-0 text-neutral-800 cursor-pointer ' +
-  'transition-colors duration-200 hover:bg-[#dcdcd9]'
+  'grid place-items-center rounded-full border-0 bg-[var(--surface)] p-0 text-[var(--ink)] cursor-pointer ' +
+  'transition-colors duration-200 hover:bg-[var(--line)]'
 
 /*
   showcase items: { slug, title, text, image?, imageAlt?, bg?, ink? }
@@ -72,10 +72,10 @@ export default function WorkSection() {
   return (
     <Section
       id="work"
-      className="overflow-hidden bg-[#f8f8f6] py-[clamp(72px,11vh,144px)]!"
+      className="overflow-hidden bg-[var(--surface)] py-[clamp(72px,11vh,144px)]!"
     >
       <div
-        className="w-full select-none font-['Inter',sans-serif] text-neutral-900"
+        className="w-full select-none font-['Inter',sans-serif] text-[var(--ink)]"
         style={{ '--w': 'clamp(130px, 22.56vw, 400px)' }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => {
@@ -86,7 +86,7 @@ export default function WorkSection() {
         {/* label */}
         <div className="mx-auto w-[min(100%-var(--pad)*2,var(--wrap))]" style={{ marginBottom: u(10) }}>
           <p
-            className="m-0 font-medium normal-case tracking-[-0.01em] text-neutral-900"
+            className="m-0 font-medium normal-case tracking-[-0.01em] text-[var(--ink)]"
             style={{ fontSize: u(10.5) }}
           >
             Selected work

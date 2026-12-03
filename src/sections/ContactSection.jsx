@@ -5,7 +5,7 @@ import { site } from '../data/site'
 
 export default function ContactSection() {
   return (
-    <Section className="connect bg-[#FDF6DC] text-[#1F150B]">
+    <Section className="connect bg-[var(--paper)] text-[var(--ink)]">
       <div className="wrap connect__inner flex w-full flex-col items-center gap-8 py-[clamp(48px,6vw,72px)] text-center">
         <div className="connect__text">
           <h2 className="connect__title">

@@ -9,7 +9,7 @@ const faceClass =
   'absolute inset-0 grid place-items-center rounded-[14px] border border-white/28 bg-[#0b0907] shadow-[0_0_0_1px_rgb(0_0_0/60%),0_18px_40px_rgb(0_0_0/55%)] [backface-visibility:hidden] transition-[border-color,box-shadow] duration-[250ms] ease-[var(--ease)] motion-reduce:transition-none'
 
 const hoverClass =
-  '[&>div]:border-[#c47034] [&>div]:shadow-[0_0_0_1px_#c47034,0_18px_40px_rgb(0_0_0/55%)]'
+  '[&>div]:border-[#b95620] [&>div]:shadow-[0_0_0_1px_#b95620,0_18px_40px_rgb(0_0_0/55%)]'
 
 export default function ClientRingSection() {
   const sectionRef = useRef(null)

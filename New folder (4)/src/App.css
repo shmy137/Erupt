@@ -1,0 +1,478 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500&display=swap");
+
+:root {
+  --bg: #f8f4ea;
+  --ink: #1d1d1b;
+  --muted: #5d5b55;
+  --badge-bg: #fbd9a8;
+  --badge-ink: #b4530a;
+  --cta: #f4623a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- NAV ---------- */
+
+.nav {
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: #fff;
+  border-color: #e6e0d2;
+  color: var(--ink);
+}
+
+.btn-dark {
+  background: #1f2a37;
+  color: #fff;
+}
+
+.btn-cta {
+  background: var(--cta);
+  color: #fff;
+  font-size: 13px;
+  padding: 12px 34px;
+  box-shadow: 0 8px 20px rgba(244, 98, 58, 0.35);
+}
+
+/* ---------- HERO COPY ---------- */
+
+.hero-copy {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 36px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.hero-copy h1 {
+  margin: 24px 0 18px;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero-copy p {
+  max-width: 420px;
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- HANDWRITTEN NOTES ---------- */
+
+.note {
+  position: absolute;
+  font-family: "Caveat", cursive;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.note-right {
+  right: -10px;
+  top: 140px;
+  transform: rotate(-8deg);
+}
+
+.note-right span {
+  margin-bottom: 4px;
+}
+
+.note-left {
+  position: absolute;
+  left: 70px;
+  top: 120px;
+}
+
+/* ---------- 3D CAROUSEL ---------- */
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  margin-top: 48px;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+}
+
+.stage .card {
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 170px;
+  height: 290px;
+  margin-left: -85px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ddd;
+  cursor: pointer;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+  will-change: transform;
+}
+
+.card img,
+.card video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ---------- VIDEO PLACEHOLDER ---------- */
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #171717;
+}
+
+/* ---------- CAROUSEL VIDEO ---------- */
+
+.carousel-video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.carousel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Expand button */
+
+.video-expand {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.carousel-video-wrapper:hover .video-expand {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- PLAY BUTTON ---------- */
+
+.play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.play:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- VIDEO POPUP ---------- */
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  animation: modalFade 0.3s ease;
+}
+
+.video-modal video {
+  width: 100%;
+  max-width: 1000px;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+  animation: videoZoom 0.35s ease;
+}
+
+.video-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  line-height: 1;
+  color: white;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.video-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(90deg);
+}
+
+/* Popup animations */
+
+@keyframes modalFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes videoZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- CTA ---------- */
+
+.cta {
+  position: relative;
+  margin: 8px 0 48px;
+  display: flex;
+  align-items: center;
+}
+
+.cta-note {
+  position: absolute;
+  left: -78px;
+  bottom: -14px;
+  font-family: "Caveat", cursive;
+  font-size: 16px;
+  transform: rotate(-8deg);
+  white-space: nowrap;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 760px) {
+  .nav {
+    grid-template-columns: 1fr auto;
+    padding: 18px 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .note,
+  .note-left {
+    display: none;
+  }
+
+  .hero-copy {
+    margin-top: 40px;
+  }
+
+  .card {
+    width: 140px;
+    height: 240px;
+    margin-left: -70px;
+  }
+
+  .stage {
+    height: 320px;
+    margin-top: 35px;
+  }
+
+  .video-expand {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .video-modal {
+    padding: 16px;
+  }
+
+  .video-modal video {
+    max-height: 75vh;
+  }
+
+  .video-close {
+    top: 15px;
+    right: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-copy h1 {
+    font-size: 36px;
+  }
+
+  .hero-copy p {
+    font-size: 12px;
+  }
+
+  .nav {
+    padding: 16px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .btn {
+    padding: 8px 12px;
+  }
+
+  .card {
+    width: 125px;
+    height: 220px;
+    margin-left: -62.5px;
+  }
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

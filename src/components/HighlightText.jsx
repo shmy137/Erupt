@@ -6,8 +6,8 @@ const normalize = (word) => word.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 const DIM = 'rgba(255, 255, 255, 0.2)'
 const LIT = 'rgba(255, 255, 255, 0.92)'
-const ACCENT_DIM = 'rgba(240, 73, 37, 0.3)'
-const ACCENT_LIT = '#f04925'
+const ACCENT_DIM = 'rgba(224, 138, 79, 0.32)'
+const ACCENT_LIT = '#e08a4f'
 const OFFSET = ['start 0.9', 'end 0.72']
 
 function HighlightWord({ word, start, end, progress, accent, isLast }) {

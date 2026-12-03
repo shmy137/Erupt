@@ -82,7 +82,7 @@ export default function AboutSection() {
   return (
     <>
       <BlindsTransition
-        background="#000000"
+        background="var(--ink)"
         color="var(--surface, #ffffff)"
         next={
           <Section tone="surface">

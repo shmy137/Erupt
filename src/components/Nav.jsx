@@ -51,9 +51,26 @@ function useActiveSection(pathname) {
 
 export default function Nav() {
   const [menuPath, setMenuPath] = useState(null)
+  const [aboutReached, setAboutReached] = useState(false)
   const location = useLocation()
+  const isHome = location.pathname === '/'
   const open = menuPath === location.pathname
   const active = useActiveSection(location.pathname)
+
+  useEffect(() => {
+    if (!isHome) return undefined
+
+    const about = document.getElementById('about')
+    if (!about) return undefined
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setAboutReached(entry.isIntersecting),
+      { rootMargin: '0px 0px -60% 0px', threshold: 0 },
+    )
+
+    observer.observe(about)
+    return () => observer.disconnect()
+  }, [isHome])
 
   const toggleMenu = () => {
     setMenuPath((current) => (current === location.pathname ? null : location.pathname))
@@ -77,7 +94,9 @@ export default function Nav() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="nav">
+      <header
+        className={`nav${isHome ? ' nav--home' : ''}${isHome && aboutReached ? ' is-visible' : ''}`}
+      >
         <div className="wrap nav__inner">
           <Wordmark />
           <nav className="nav__links" aria-label="Main">
