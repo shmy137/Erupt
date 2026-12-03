@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import PageMeta from '../components/PageMeta'
-import PageHero from '../components/PageHero'
 import Section from '../components/Section'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
@@ -44,20 +43,7 @@ export default function Contact() {
     <>
       <PageMeta {...pageMeta.contact} />
 
-      <PageHero
-        eyebrow="Contact"
-        title="Got an interesting project?"
-        lead="Send the brief, the problem or the half-formed idea. We will reply with the next step."
-      >
-        <div className="hero__actions">
-          <Button to={site.whatsapp} variant="primary" icon="whatsapp">
-            WhatsApp
-          </Button>
-          <Button href={`mailto:${site.email}`} variant="ghost" icon="mail">
-            Email us
-          </Button>
-        </div>
-      </PageHero>
+      
 
       <Section>
         <div className="wrap">

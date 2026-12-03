@@ -1,4 +1,4 @@
-export const site = {
+﻿export const site = {
   name: 'ERUPT',
   fullName: 'ERUPT Creative Group',
   tagline: '360° creative and digital marketing',

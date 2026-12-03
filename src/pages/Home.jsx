@@ -1,14 +1,13 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 import PageMeta from '../components/PageMeta'
 import Section from '../components/Section'
 import Button from '../components/Button'
-import Icon from '../components/Icon'
-import SectionLink from '../components/SectionLink'
 import Diagram360 from '../components/Diagram360'
 import HighlightText from '../components/HighlightText'
 import RevealText from '../components/RevealText'
 import AboutSection from '../sections/AboutSection'
 import WorkSection from '../sections/WorkSection'
+import ClientRingSection from '../sections/ClientRingSection'
 import ContactSection from '../sections/ContactSection'
 import { consumePendingSection, scrollToSection } from '../lib/sectionScroll'
 import { pageMeta, site } from '../data/site'
@@ -33,7 +32,7 @@ export default function Home() {
         <section className="hero">
           <div className="wrap hero__inner">
             <div className="hero__text">
-              <p className="eyebrow">Creative + digital · Kannur, Kerala</p>
+              <p className="eyebrow">Creative + digital — Kannur, Kerala</p>
               <h1 className="hero__title">
                 One team for <span className="text-accent">every side</span> of your brand.
               </h1>
@@ -80,36 +79,7 @@ export default function Home() {
           </div>
         </section>
 
-        <Section className="intro">
-          <div className="wrap split">
-            <div className="split__left">
-              <p className="eyebrow">
-                <RevealText text="The problem" />
-              </p>
-              <RevealText
-                as="h2"
-                className="h2"
-                text="Most brands are built in pieces. A logo here, a reel there, ads somewhere else."
-              />
-            </div>
-            <div className="split__right">
-              <RevealText
-                as="p"
-                className="lead"
-                text="The pieces rarely add up. The story drifts, the look breaks and nobody owns the whole picture."
-              />
-              <RevealText
-                as="p"
-                className="body"
-                text="ERUPT fixes that by keeping strategy, design, production and performance in one room. One brief, one standard, one team that sees the brand from every angle."
-              />
-              <SectionLink className="text-link" section="about">
-                How we work <Icon name="arrowUpRight" size={16} />
-              </SectionLink>
-            </div>
-          </div>
-        </Section>
-
+        
         <AboutSection />
 
 
@@ -138,7 +108,9 @@ export default function Home() {
         </Section>
 
         <WorkSection />
+        <ClientRingSection />
       </div>
+
 
       <div id="contact" className="home-reveal">
         <ContactSection />

@@ -1,9 +1,23 @@
-﻿/* Intro sequence — black dots → orange drop → line → wave → orange fills
-   → erupt letter-by-letter on orange → doors wipe to home.
-   Timeline: dots 0–0.9s, orb 0.9s+2.1s, warp 2.3–2.58s, fill 2.7s,
-   logo 3.3s, reveal 4.6s, doors 0.75s, unmount 5.4s — see IntroLoader.jsx. */
+﻿/* Intro sequence — black dots → orange drop → line → wave → the line opens
+   into the orange screen → ERUPT + full stop land on it → the full stop opens
+   up and the home screen appears through it.
+   Timeline: dots 0–0.9s, orb 0.9s+2.1s, warp 2.3–2.58s, flood 2.58–3.18s,
+   logo 3s, dot 3.8s, reveal 4.5–5.5s, unmount 5.55s — see IntroLoader.jsx. */
+
+/* Registered so the browser can interpolate the radius of the opening. */
+@property --erupt-hole {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
 
 .erupt-intro {
+  --word-w: min(360px, 72vw);
+  --word-h: calc(var(--word-w) * 234 / 609);
+  /* Period centre = word right edge + gap + radius, sitting on the baseline.
+     The dot and the opening both use these, so they stay locked together. */
+  --dot-x: calc(50% + var(--word-w) * 0.57);
+  --dot-y: calc(50% + var(--word-h) / 2 - var(--word-w) * 0.035);
   position: fixed;
   inset: 0;
   z-index: 150; /* above nav (100) and mobile menu (90), below skip-link (200) */
@@ -12,10 +26,20 @@
   background: #000;
 }
 
-/* Swap at reveal: doors fully cover the screen, so the black backing can
-   go transparent without a visible change — doors slide away to the page. */
+/* A growing circular hole, centred on the full stop, cut through the whole
+   overlay. The home screen shows through it. */
 .erupt-intro.erupt-intro--revealing {
-  background: transparent;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--dot-x) var(--dot-y),
+    transparent var(--erupt-hole),
+    #000 calc(var(--erupt-hole) + 1px)
+  );
+  mask-image: radial-gradient(
+    circle at var(--dot-x) var(--dot-y),
+    transparent var(--erupt-hole),
+    #000 calc(var(--erupt-hole) + 1px)
+  );
+  animation: intro-open 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
 .erupt-intro__dots {
@@ -65,67 +89,75 @@
   filter: url(#erupt-warp);
 }
 
-/* Centered on the full orange screen (no line underline offset). */
-.erupt-intro__logo {
+/* Orange screen: starts as the 6px line and opens up and down from it. */
+.erupt-intro__flood {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(360px, 72vw);
-  height: calc(min(360px, 72vw) * 234 / 609);
-  transform: translate(-50%, -50%);
+  inset: 0;
   z-index: 2;
+  background: var(--accent);
+  visibility: hidden;
+  clip-path: inset(calc(50% - 3px) 0 calc(50% - 3px) 0);
+}
+
+.erupt-intro--flood .erupt-intro__flood {
+  visibility: visible;
+  animation: intro-flood 0.6s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+/* Wordmark and full stop, above the orange screen. */
+.erupt-intro__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
   opacity: 0;
   pointer-events: none;
 }
 
-.erupt-intro--logo .erupt-intro__logo {
+.erupt-intro--logo .erupt-intro__stage {
   opacity: 1;
 }
 
+.erupt-intro__word {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--word-w);
+  height: var(--word-h);
+  transform: translate(-50%, -50%);
+}
+
+/* Sprite is white — filtered to ink for the orange screen. */
 .erupt-intro__logo-letter {
   position: absolute;
   top: 0;
   height: 100%;
   background-image: url('/intro-erupt-letters.png');
   background-repeat: no-repeat;
+  filter: brightness(0);
   opacity: 0;
   transform: translateY(14px);
-  /* White sprite → dark ink on the orange field */
-  filter: brightness(0) saturate(100%);
 }
 
 .erupt-intro--logo .erupt-intro__logo-letter {
   animation: intro-letter 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(var(--i) * 0.14s);
+  animation-delay: calc(var(--i) * 0.1s);
 }
 
-/* Hide mark as doors take over so it doesn't pop off. */
-.erupt-intro--revealing .erupt-intro__logo {
-  opacity: 0;
-}
-
-/* After the line holds, expand it into the full orange page. */
-.erupt-intro--fill .erupt-intro__orb {
-  animation: intro-fill 0.55s cubic-bezier(0.83, 0, 0.17, 1) forwards;
-}
-
-.erupt-intro__door {
+/* Full stop after ERUPT — pops in, then the home screen opens out of it. */
+.erupt-intro__dot {
   position: absolute;
-  top: 0;
-  width: calc(50% + 1px);
-  height: 100%;
-  background: var(--accent);
-  will-change: transform;
+  left: var(--dot-x);
+  top: var(--dot-y);
+  width: calc(var(--word-w) * 0.07);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #000;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
 }
 
-.erupt-intro__door--l {
-  left: 0;
-  animation: intro-door-l 0.75s cubic-bezier(0.7, 0, 0.3, 1) both;
-}
-
-.erupt-intro__door--r {
-  right: 0;
-  animation: intro-door-r 0.75s cubic-bezier(0.7, 0, 0.3, 1) both;
+.erupt-intro--dot .erupt-intro__dot {
+  animation: intro-dot-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 @keyframes intro-dots {
@@ -158,9 +190,9 @@
   }
 }
 
-/* Drop → squash → widen into a line → hold for the warp + logo.
+/* Drop → squash → widen into a line → hold for the warp.
    Per-keyframe timing functions drive each phase; the line stays a line at
-   100% (fill-mode both) until .erupt-intro--fill runs intro-fill. */
+   100% (fill-mode both) while the orange screen opens from it. */
 @keyframes intro-erupt {
   0% {
     width: 18px;
@@ -205,35 +237,32 @@
   }
 }
 
-@keyframes intro-fill {
+@keyframes intro-flood {
   from {
-    width: 100%;
-    height: 6px;
-    border-radius: 999px;
-    transform: translate(-50%, -50%) translateY(0) scale(1, 1);
+    clip-path: inset(calc(50% - 3px) 0 calc(50% - 3px) 0);
   }
   to {
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
-    transform: translate(-50%, -50%) translateY(0) scale(1, 1);
+    clip-path: inset(0 0 0 0);
   }
 }
 
-@keyframes intro-door-l {
+@keyframes intro-dot-pop {
   from {
-    transform: translateX(0);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
   }
   to {
-    transform: translateX(-101%);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
-@keyframes intro-door-r {
+/* 120vmax reaches the farthest corner from the full stop on any screen. */
+@keyframes intro-open {
   from {
-    transform: translateX(0);
+    --erupt-hole: 0px;
   }
   to {
-    transform: translateX(101%);
+    --erupt-hole: 120vmax;
   }
 }

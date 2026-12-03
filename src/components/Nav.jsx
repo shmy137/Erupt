@@ -1,15 +1,15 @@
+﻿import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import Wordmark from './Wordmark'
 import Button from './Button'
 import Icon from './Icon'
 import SectionLink from './SectionLink'
 import { site } from '../data/site'
 
-const sectionIds = site.nav.map((item) => item.section)
+const sectionIds = site.nav.map((item) => item.section).filter(Boolean)
 
 function useActiveSection(pathname) {
-  const [observed, setObserved] = useState('')
+  const [observed, setObserved] = useState({ pathname: '', section: '' })
   const isHome = pathname === '/'
   const routeActive = pathname.startsWith('/services')
     ? 'services'
@@ -18,13 +18,21 @@ function useActiveSection(pathname) {
       : ''
 
   useEffect(() => {
-    if (!isHome) return
+    if (!isHome) return undefined
 
+    const visible = new Set()
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setObserved(entry.target.id)
+          if (entry.isIntersecting) visible.add(entry.target.id)
+          else visible.delete(entry.target.id)
         })
+        const section = sectionIds.find((id) => visible.has(id)) || ''
+        setObserved((current) =>
+          current.pathname === pathname && current.section === section
+            ? current
+            : { pathname, section },
+        )
       },
       { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
     )
@@ -35,10 +43,10 @@ function useActiveSection(pathname) {
 
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
-  }, [isHome])
+  }, [isHome, pathname])
 
   if (!isHome) return routeActive
-  return observed
+  return observed.pathname === pathname ? observed.section : ''
 }
 
 export default function Nav() {
@@ -74,12 +82,25 @@ export default function Nav() {
           <Wordmark />
           <nav className="nav__links" aria-label="Main">
             {site.nav.map((item) => {
-              const isActive = active === item.section
+              const isActive = active === (item.section || item.to?.replace('/', ''))
+              const className = `nav__link${isActive ? ' is-active' : ''}`
+              if (item.to) {
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className={className}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              }
               return (
                 <SectionLink
                   key={item.section}
                   section={item.section}
-                  className={`nav__link${isActive ? ' is-active' : ''}`}
+                  className={className}
                   aria-current={isActive ? 'location' : undefined}
                 >
                   {item.label}
@@ -109,17 +130,36 @@ export default function Nav() {
         <div id="mobile-menu" className="mobile-menu">
           <div className="wrap mobile-menu__inner">
             <nav aria-label="Mobile">
-              {site.nav.map((item, index) => (
-                <SectionLink
-                  key={item.section}
-                  section={item.section}
-                  className="mobile-menu__link"
-                  onClick={() => setMenuPath(null)}
-                >
-                  <span className="mobile-menu__num">0{index + 1}</span>
-                  {item.label}
-                </SectionLink>
-              ))}
+              {site.nav.map((item, index) => {
+                const content = (
+                  <>
+                    <span className="mobile-menu__num">0{index + 1}</span>
+                    {item.label}
+                  </>
+                )
+                if (item.to) {
+                  return (
+                    <Link
+                      key={item.label}
+                      to={item.to}
+                      className="mobile-menu__link"
+                      onClick={() => setMenuPath(null)}
+                    >
+                      {content}
+                    </Link>
+                  )
+                }
+                return (
+                  <SectionLink
+                    key={item.section}
+                    section={item.section}
+                    className="mobile-menu__link"
+                    onClick={() => setMenuPath(null)}
+                  >
+                    {content}
+                  </SectionLink>
+                )
+              })}
             </nav>
             <div className="mobile-menu__foot">
               <Button

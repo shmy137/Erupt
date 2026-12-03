@@ -21,8 +21,6 @@ export default function CountUp({ value, className = '' }) {
   const started = useRef(false)
 
   useEffect(() => {
-    if (reduce) return undefined
-
     const node = ref.current
     if (!node) return undefined
 
@@ -32,6 +30,13 @@ export default function CountUp({ value, className = '' }) {
         if (!entry.isIntersecting || started.current) return
         started.current = true
         observer.disconnect()
+
+        // Keep the values at zero until the stats enter view, even when
+        // reduced motion is enabled. In that case, reveal the final value at once.
+        if (reduce) {
+          setDisplay(target)
+          return
+        }
 
         const start = performance.now()
         const tick = (now) => {
@@ -51,11 +56,9 @@ export default function CountUp({ value, className = '' }) {
     }
   }, [reduce, target])
 
-  const shown = reduce ? target : display
-
   return (
     <span ref={ref} className={className} aria-label={String(value)}>
-      {shown}
+      {display}
       {suffix}
     </span>
   )

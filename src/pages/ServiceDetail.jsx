@@ -1,11 +1,10 @@
-import { Link, useParams } from 'react-router-dom'
+﻿import { Link, useParams } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import PageHero from '../components/PageHero'
 import Section from '../components/Section'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
 import SectionLink from '../components/SectionLink'
-import CTASection from '../components/CTASection'
 import RevealText from '../components/RevealText'
 import NotFound from './NotFound'
 import { services } from '../data/services'
@@ -118,21 +117,13 @@ export default function ServiceDetail() {
                   text={item.short}
                 />
                 <span className="service-card__more">
-                  Explore <Icon name="arrowUpRight" size={14} />
+                  View service <Icon name="arrow" size={14} />
                 </span>
               </Link>
             ))}
           </div>
         </div>
       </Section>
-
-     
-
-      <CTASection
-        eyebrow={`${service.title} · Next step`}
-        title="Tell us what the brand needs to do."
-        text="Send the brief or the problem. We will come back with a scope for this service line and the pieces around it."
-      />
     </>
   )
 }

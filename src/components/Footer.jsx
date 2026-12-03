@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import Wordmark from './Wordmark'
 import Icon from './Icon'
 import SectionLink from './SectionLink'
@@ -9,11 +9,13 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="footer">
+    <footer className="footer bg-[#FDF6DC] text-[#1F150B] [&_.wordmark__mark]:bg-[var(--accent)]">
+
       <div className="wrap">
         <div className="footer__top">
           <div className="footer__brand">
-            <Wordmark inverse />
+            <Wordmark />
+
             <p className="footer__tagline">
               360° creative and digital marketing from Kannur, Kerala.
             </p>
@@ -23,6 +25,13 @@ export default function Footer() {
             <div className="footer__col">
               <p className="footer__label">Explore</p>
               {site.nav.map((item) => {
+                if (item.to) {
+                  return (
+                    <Link key={item.label} to={item.to}>
+                      {item.label}
+                    </Link>
+                  )
+                }
                 if (item.label === 'Contact') {
                   return (
                     <Link key={item.section} to="/contact">
