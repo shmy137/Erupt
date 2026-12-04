@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 import Nav from './Nav'
 import Footer from './Footer'
@@ -9,7 +10,9 @@ export default function Layout() {
       <ScrollToTop />
       <Nav />
       <main id="main" className="site-main">
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </>

@@ -35,8 +35,10 @@ const arrowBtn =
 export default function WorkSection() {
   const [{ active, prev: prevActive }, setCarousel] = useState({ active: 3, prev: 3 })
   const [paused, setPaused] = useState(false)
+  const [inView, setInView] = useState(false)
   const reducedMotion = useRef(false)
   const dragX = useRef(null)
+  const carouselRef = useRef(null)
   const total = showcase.length
 
   const setActive = (update) => {
@@ -52,10 +54,23 @@ export default function WorkSection() {
   }, [])
 
   useEffect(() => {
-    if (paused || reducedMotion.current) return
+    const node = carouselRef.current
+    if (!node) return undefined
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '200px' },
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (paused || !inView || reducedMotion.current) return undefined
     const timer = setInterval(() => setActive((a) => (a + 1) % total), 3000)
     return () => clearInterval(timer)
-  }, [paused, total])
+  }, [paused, inView, total])
 
   const go = (dir) => setActive((a) => (a + dir + total) % total)
 
@@ -75,6 +90,7 @@ export default function WorkSection() {
       className="overflow-hidden bg-[var(--surface)] py-[clamp(72px,11vh,144px)]!"
     >
       <div
+        ref={carouselRef}
         className="w-full select-none font-['Inter',sans-serif] text-[var(--ink)]"
         style={{ '--w': 'clamp(130px, 22.56vw, 400px)' }}
         onMouseEnter={() => setPaused(true)}
@@ -157,7 +173,9 @@ export default function WorkSection() {
                       className="pointer-events-none absolute inset-0 block h-full w-full select-none object-cover"
                       src={item.image}
                       alt={item.imageAlt || item.title}
-                      loading={abs > 1 ? 'lazy' : 'eager'}
+                      loading="lazy"
+                      decoding="async"
+                      fetchPriority="low"
                       draggable="false"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-black/25" />

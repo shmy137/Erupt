@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './HytzHero.css'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 const services = [
   { name: ['Branding', '& Design'] },
@@ -292,7 +293,17 @@ function HytzHero() {
       ScrollTrigger.refresh()
     }, sectionRef)
 
-    return () => ctx.revert()
+    let cancelled = false
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) ScrollTrigger.refresh()
+      })
+    }
+
+    return () => {
+      cancelled = true
+      ctx.revert()
+    }
   }, [initialPoints, finalPoints, logoLayout])
 
   useLayoutEffect(() => {

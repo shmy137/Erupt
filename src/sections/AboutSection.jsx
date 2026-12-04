@@ -7,22 +7,52 @@ import BlindsTransition from './BlindsTransition'
 
 const Lanyard = lazy(() => import('../components/Lanyard'))
 
+function useLanyardEnabled() {
+  const [enabled, setEnabled] = useState(false)
+
+  useEffect(() => {
+    const query = window.matchMedia(
+      '(min-width: 901px) and (prefers-reduced-motion: no-preference)',
+    )
+    const update = () => setEnabled(query.matches)
+
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  return enabled
+}
+
 function LanyardFallback({ person }) {
   return (
     <div
       className={`board-lanyard__fallback board-lanyard__fallback--${person.tone}`}
       aria-hidden="true"
     >
-      {person.initials}
+      {person.frontImage ? (
+        <img
+          className="board-lanyard__fallback-card"
+          src={person.frontImage}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+        />
+      ) : (
+        person.initials
+      )}
     </div>
   )
 }
 
-function OwnerLanyard({ person, index }) {
+function OwnerLanyard({ person, index, enabled }) {
   const ref = useRef(null)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
+    if (!enabled) return undefined
+
     const node = ref.current
     if (!node) return undefined
 
@@ -42,12 +72,12 @@ function OwnerLanyard({ person, index }) {
       observer.disconnect()
       window.clearTimeout(timer)
     }
-  }, [index])
+  }, [index, enabled])
 
   return (
     <figure className="board-lanyard" ref={ref}>
       <div className="board-lanyard__stage">
-        {ready ? (
+        {enabled && ready ? (
           <Suspense fallback={<LanyardFallback person={person} />}>
             <Lanyard
               frontImage={person.frontImage}
@@ -79,6 +109,8 @@ function OwnerLanyard({ person, index }) {
 }
 
 export default function AboutSection() {
+  const lanyardEnabled = useLanyardEnabled()
+
   return (
     <>
       <BlindsTransition
@@ -107,7 +139,12 @@ export default function AboutSection() {
 
               <div className="board-lanyard-grid">
                 {board.map((person, index) => (
-                  <OwnerLanyard key={person.name} person={person} index={index} />
+                  <OwnerLanyard
+                    key={person.name}
+                    person={person}
+                    index={index}
+                    enabled={lanyardEnabled}
+                  />
                 ))}
               </div>
             </div>

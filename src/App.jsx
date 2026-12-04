@@ -1,10 +1,12 @@
-﻿import { Route, Routes } from 'react-router-dom'
+﻿import { lazy } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
-import Contact from './pages/Contact'
-import ServiceDetail from './pages/ServiceDetail'
-import WorkDetail from './pages/WorkDetail'
-import NotFound from './pages/NotFound'
+
+const Contact = lazy(() => import('./pages/Contact'))
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
+const WorkDetail = lazy(() => import('./pages/WorkDetail'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
   return (

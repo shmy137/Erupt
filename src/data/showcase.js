@@ -8,7 +8,7 @@ export const showcase = [
       'A brand identity system is more than a logo. We build the full visual and verbal kit — the mark, the type, the colour, the rules and the assets — so every touchpoint looks like it belongs to the same brand.',
     items: ['Logo suite', 'Brand guidelines', 'Stationery', 'Launch assets'],
     tone: 'orange',
-    image: 'https://images.unsplash.com/photo-1633533451997-8b6079082e3d?auto=format&fit=crop&w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1633533451997-8b6079082e3d?auto=format&fit=crop&w=900&q=70',
     imageAlt: 'Brand identity materials, logo and stationery laid out on a desk',
   },
   {
@@ -20,7 +20,7 @@ export const showcase = [
       'Packaging is the one ad every customer holds in their hand. We design labels, boxes and product visuals that read clearly on shelf and in a photo, then prepare the files for production.',
     items: ['Packaging', 'Labels', 'Product renders', 'Catalogue'],
     tone: 'dark',
-    image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=900&q=70',
     imageAlt: 'Product packaging boxes arranged for a brand presentation',
   },
   {
@@ -32,7 +32,7 @@ export const showcase = [
       'We build social systems rather than one-off posts: a content calendar, a repeatable design language and a production rhythm that keeps the brand visible week after week.',
     items: ['Content calendar', 'Posters', 'Reels', 'Community'],
     tone: 'gray',
-    image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=900&q=70',
     imageAlt: 'Social media apps and campaign content shown on a smartphone',
   },
   {
@@ -44,7 +44,7 @@ export const showcase = [
       'From the first idea to the final cut, we plan, shoot and edit video that has a reason to exist — a product to explain, a story to tell or a person to trust.',
     items: ['Brand film', 'Product video', 'Testimonials', 'Podcast'],
     tone: 'dark',
-    image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=70',
     imageAlt: 'Video camera setup during a film production shoot',
   },
   {
@@ -56,7 +56,7 @@ export const showcase = [
       'We run paid campaigns as a system: the offer, the creative, the audience, the landing page and the reporting. Every rupee is tracked against a result you can see.',
     items: ['Meta Ads', 'Google Ads', 'Lead gen', 'Reporting'],
     tone: 'orange',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70',
     imageAlt: 'Marketing analytics dashboard with charts and performance metrics',
   },
   {
@@ -68,7 +68,7 @@ export const showcase = [
       'A website should sell while you sleep. We design and build fast, clear sites and stores, then handle the technical SEO and content structure that helps people find them.',
     items: ['Business site', 'E-commerce', 'Landing page', 'SEO'],
     tone: 'gray',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70',
     imageAlt: 'Laptop on a desk showing a website and analytics in a workspace',
   },
   {
@@ -80,7 +80,7 @@ export const showcase = [
       'We take the brand off the screen and into the street: signage, vehicle branding, flex, standees and outdoor media, produced and placed with the same care as the digital work.',
     items: ['Flex', 'Signage', 'Vehicle branding', 'Hoardings'],
     tone: 'orange',
-    image: 'https://images.unsplash.com/photo-1523821741446-edb2b68bb7a0?auto=format&fit=crop&w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1523821741446-edb2b68bb7a0?auto=format&fit=crop&w=900&q=70',
     imageAlt: 'Large outdoor billboard hoarding displayed on a city street',
   },
   {
@@ -92,7 +92,7 @@ export const showcase = [
       'A new business needs more than a logo. We handle the setup side — registration, licences, brand identity and the first digital presence — so you can open the doors ready to trade.',
     items: ['Registration', 'Licences', 'Brand kit', 'Digital launch'],
     tone: 'dark',
-    image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1600&q=80',
+    image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=900&q=70',
     imageAlt: 'Startup team planning a new business launch in a modern workspace',
   },
 ]

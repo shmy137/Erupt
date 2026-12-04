@@ -14,11 +14,8 @@ import { pageMeta } from '../data/site'
 
 export default function Home() {
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const section = consumePendingSection()
-      if (section) scrollToSection(section)
-    })
-    return () => window.cancelAnimationFrame(frame)
+    const section = consumePendingSection()
+    if (section) scrollToSection(section, { smooth: false })
   }, [])
 
   return (

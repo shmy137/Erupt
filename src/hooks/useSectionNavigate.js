@@ -9,7 +9,7 @@ export default function useSectionNavigate() {
   return useCallback(
     (section) => {
       if (pathname === '/') {
-        window.requestAnimationFrame(() => scrollToSection(section))
+        scrollToSection(section)
         return
       }
       setPendingSection(section)
