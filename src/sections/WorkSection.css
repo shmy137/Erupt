@@ -1,0 +1,174 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap");
+
+.work-showcase .work-stage {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  margin-top: 48px;
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+}
+
+.work-showcase .work-card {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 170px;
+  height: 290px;
+  margin-left: -85px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--ink) 22%, transparent);
+  transition:
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+  will-change: transform;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.work-showcase .work-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.work-showcase .work-card__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ink) 82%, transparent) 0%,
+    color-mix(in srgb, var(--ink) 16%, transparent) 45%,
+    color-mix(in srgb, var(--ink) 10%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+.work-showcase .work-card__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 16px;
+  color: var(--paper);
+}
+
+.work-showcase .work-card__num {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.72;
+}
+
+.work-showcase .work-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.work-showcase .work-card__text {
+  margin: 8px 0 0;
+  max-width: 30ch;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+.work-showcase .work-card__link {
+  margin-top: 14px;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 12%, transparent);
+  color: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.work-showcase .work-card__link:hover {
+  background: color-mix(in srgb, var(--paper) 20%, transparent);
+  border-color: color-mix(in srgb, var(--paper) 50%, transparent);
+}
+
+.work-showcase .work-note {
+  position: absolute;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.work-showcase .work-note--right {
+  right: 6%;
+  top: -8px;
+  transform: rotate(-8deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.work-showcase .work-note--left {
+  left: 8%;
+  top: 12px;
+}
+
+@media (max-width: 760px) {
+  .work-showcase .work-stage {
+    height: 320px;
+    margin-top: 35px;
+  }
+
+  .work-showcase .work-card {
+    width: 140px;
+    height: 240px;
+    margin-left: -70px;
+  }
+
+  .work-showcase .work-card__title {
+    font-size: 20px;
+  }
+
+  .work-showcase .work-note {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .work-showcase .work-card {
+    width: 125px;
+    height: 220px;
+    margin-left: -62.5px;
+  }
+
+  .work-showcase .work-card__body {
+    padding: 16px;
+  }
+
+  .work-showcase .work-card__title {
+    font-size: 18px;
+  }
+}

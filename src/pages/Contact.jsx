@@ -49,7 +49,6 @@ export default function Contact() {
         <div className="wrap">
           <div className="contact-grid">
             <div className="contact-info">
-              <p className="eyebrow">Direct lines</p>
               <h2 className="h2">Talk to a person, not a form.</h2>
 
               <ul className="contact-list">
@@ -118,7 +117,6 @@ export default function Contact() {
             </div>
 
             <div className="contact-form-wrap">
-              <p className="eyebrow">Project brief</p>
               <h2 className="h2">Start here.</h2>
 
               <form className="contact-form" onSubmit={handleSubmit}>

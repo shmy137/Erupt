@@ -156,12 +156,24 @@ function HytzHero() {
   const logoLayout = useMemo(() => getLogoLayout(viewport), [viewport])
 
   useLayoutEffect(() => {
+    const coarsePointer = window.matchMedia('(pointer: coarse)')
+
     const handleResize = () => {
       const next = getViewport()
 
-      setViewport((current) =>
-        current.width === next.width && current.height === next.height ? current : next,
-      )
+      setViewport((current) => {
+        if (current.width === next.width && current.height === next.height) return current
+        // Mobile browsers resize the viewport when the URL bar hides during a
+        // scroll. Rebuilding the pinned hero mid-scroll snaps the page back to
+        // the top, so ignore height-only changes on touch or once scrolled.
+        if (
+          next.width === current.width &&
+          (coarsePointer.matches || window.scrollY > 8)
+        ) {
+          return current
+        }
+        return next
+      })
     }
 
     window.addEventListener('resize', handleResize)
@@ -296,7 +308,9 @@ function HytzHero() {
     let cancelled = false
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
-        if (!cancelled) ScrollTrigger.refresh()
+        // Only re-measure while we are still at the top; refreshing a pinned
+        // trigger after the user has scrolled can throw the page around.
+        if (!cancelled && window.scrollY < 8) ScrollTrigger.refresh()
       })
     }
 
@@ -495,12 +509,17 @@ function HytzHero() {
       />
 
       <div className="hero-scroll" ref={scrollRef}>
-        <span>SCROLL</span>
+        <span>Scroll</span>
         <i />
       </div>
 
-      <div className="hero-brand-icon">
-        <span>✳</span>
+      <div className="hero-brand-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 2c.6 5 2.4 7.4 8 8-5.6.6-7.4 3-8 8-.6-5-2.4-7.4-8-8 5.6-.6 7.4-3 8-8Z"
+            fill="currentColor"
+          />
+        </svg>
       </div>
     </section>
   )

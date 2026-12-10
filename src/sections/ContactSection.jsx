@@ -28,7 +28,7 @@ export default function ContactSection() {
                   textLength="364"
                   lengthAdjust="spacing"
                 >
-                  CONTACT US • CONTACT US • CONTACT US •
+                  Let&rsquo;s talk — Let&rsquo;s talk — Let&rsquo;s talk —
                 </textPath>
               </text>
             </svg>

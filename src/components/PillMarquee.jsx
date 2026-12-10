@@ -18,14 +18,14 @@ function Pill({ item }) {
     return (
       <span
         aria-hidden="true"
-        className="h-14 shrink-0 rounded-full bg-[color-mix(in_srgb,var(--accent,#b95620)_22%,black)] md:h-20"
+        className="h-14 shrink-0 rounded-full bg-[color-mix(in_srgb,var(--accent)_20%,var(--ink))] md:h-20"
         style={{ width: item }}
       />
     )
   }
 
   return (
-    <span className="flex h-14 shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-[var(--accent,#b95620)] px-7 text-base font-semibold text-white md:h-20 md:gap-4 md:px-10 md:text-2xl">
+    <span className="flex h-14 shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-[var(--accent)] px-7 text-base font-semibold text-[var(--paper)] md:h-20 md:gap-4 md:px-10 md:text-2xl">
       <span aria-hidden="true">+</span>
       {item}
     </span>
@@ -69,7 +69,7 @@ export default function PillMarquee({ mode = 'auto' }) {
   }, [mode])
 
   return (
-    <div className="flex w-full flex-col gap-6 overflow-hidden bg-[var(--ink)] py-12 md:gap-8 md:py-16 text-white *:">
+    <div className="flex w-full flex-col gap-6 overflow-hidden bg-[var(--ink)] py-12 md:gap-8 md:py-16 text-[var(--paper)]">
 
       {ROWS.map((row, rowIndex) => (
         <div

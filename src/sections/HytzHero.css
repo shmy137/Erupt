@@ -32,7 +32,7 @@
 
 .node-label {
   fill: var(--muted);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 400;
 }
@@ -87,7 +87,7 @@
   pointer-events: none;
   user-select: none;
   will-change: transform, opacity, clip-path;
-  filter: drop-shadow(0 14px 24px rgba(185, 86, 32, 0.22));
+  filter: drop-shadow(0 14px 24px color-mix(in srgb, var(--accent) 22%, transparent));
 }
 
 /* Scroll indicator */
@@ -105,9 +105,11 @@
 }
 
 .hero-scroll span {
-  font-size: 16px;
-  letter-spacing: 3px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
   font-weight: 500;
+  text-transform: none;
 }
 
 .hero-scroll i {
@@ -130,7 +132,7 @@
   position: absolute;
   display: block;
   border-radius: 50%;
-  background: #c46b32;
+  background: var(--accent-bright);
   opacity: 0.5;
 }
 
@@ -147,13 +149,11 @@
   place-items: center;
   border-radius: 12px 0 0 12px;
   background: var(--ink);
-  box-shadow: 0 3px 10px #0003;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--ink) 20%, transparent);
 }
 
-.hero-brand-icon span {
-  color: #e4ff00;
-  font-size: 42px;
-  line-height: 1;
+.hero-brand-icon svg {
+  color: var(--signal);
 }
 
 /* Mobile */

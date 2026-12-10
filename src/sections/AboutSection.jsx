@@ -7,21 +7,53 @@ import BlindsTransition from './BlindsTransition'
 
 const Lanyard = lazy(() => import('../components/Lanyard'))
 
+function supportsWebGL() {
+  try {
+    const canvas = document.createElement('canvas')
+    const gl =
+      canvas.getContext('webgl') || canvas.getContext('experimental-webgl')
+    if (!gl) return false
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return true
+  } catch {
+    return false
+  }
+}
+
 function useLanyardEnabled() {
-  const [enabled, setEnabled] = useState(false)
+  const [state, setState] = useState({ enabled: false, unmountOnExit: false })
 
   useEffect(() => {
-    const query = window.matchMedia(
-      '(min-width: 901px) and (prefers-reduced-motion: no-preference)',
-    )
-    const update = () => setEnabled(query.matches)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const coarse = window.matchMedia('(pointer: coarse)')
+    const webgl = supportsWebGL()
+
+    const update = () => {
+      setState((current) => {
+        const enabled = webgl && !reduced.matches
+        // On touch devices keep only the cards near the viewport alive so we
+        // never hold several WebGL contexts at once.
+        const unmountOnExit = coarse.matches
+        if (
+          current.enabled === enabled &&
+          current.unmountOnExit === unmountOnExit
+        ) {
+          return current
+        }
+        return { enabled, unmountOnExit }
+      })
+    }
 
     update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
+    reduced.addEventListener('change', update)
+    coarse.addEventListener('change', update)
+    return () => {
+      reduced.removeEventListener('change', update)
+      coarse.removeEventListener('change', update)
+    }
   }, [])
 
-  return enabled
+  return state
 }
 
 function LanyardFallback({ person }) {
@@ -46,7 +78,7 @@ function LanyardFallback({ person }) {
   )
 }
 
-function OwnerLanyard({ person, index, enabled }) {
+function OwnerLanyard({ person, index, enabled, unmountOnExit }) {
   const ref = useRef(null)
   const [ready, setReady] = useState(false)
 
@@ -60,8 +92,11 @@ function OwnerLanyard({ person, index, enabled }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          observer.disconnect()
+          window.clearTimeout(timer)
           timer = window.setTimeout(() => setReady(true), index * 120)
+        } else if (unmountOnExit) {
+          window.clearTimeout(timer)
+          setReady(false)
         }
       },
       { rootMargin: '240px' },
@@ -72,7 +107,7 @@ function OwnerLanyard({ person, index, enabled }) {
       observer.disconnect()
       window.clearTimeout(timer)
     }
-  }, [index, enabled])
+  }, [index, enabled, unmountOnExit])
 
   return (
     <figure className="board-lanyard" ref={ref}>
@@ -109,7 +144,7 @@ function OwnerLanyard({ person, index, enabled }) {
 }
 
 export default function AboutSection() {
-  const lanyardEnabled = useLanyardEnabled()
+  const { enabled: lanyardEnabled, unmountOnExit } = useLanyardEnabled()
 
   return (
     <>
@@ -144,6 +179,7 @@ export default function AboutSection() {
                     person={person}
                     index={index}
                     enabled={lanyardEnabled}
+                    unmountOnExit={unmountOnExit}
                   />
                 ))}
               </div>
