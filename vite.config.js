@@ -21,7 +21,6 @@ export default defineConfig({
             vendorChunk('react-vendor', /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/),
             vendorChunk('gsap-vendor', /node_modules[\\/]gsap[\\/]/),
             vendorChunk('motion-vendor', /node_modules[\\/](framer-motion|motion|motion-dom|motion-utils)[\\/]/),
-            vendorChunk('three-vendor', /node_modules[\\/]three[\\/]/),
           ],
         },
       },
