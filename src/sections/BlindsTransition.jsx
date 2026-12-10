@@ -5,7 +5,6 @@ const STRIPES = 10
 const FOCUS_SELECTOR = '.section-head, h1, h2'
 // How far the upper stripes lag behind the lower ones. 0 = all together.
 const STAGGER = 1
-const MAX_BLUR = 14 // px
 
 const clamp = (value) => Math.min(1, Math.max(0, value))
 
@@ -46,8 +45,7 @@ export default function BlindsTransition({
       const focusCenter = rect.top + rect.height / 2
       const progress = clamp((vh - focusCenter) / (vh / 2))
 
-      content.style.filter =
-        progress > 0 ? `blur(${progress * MAX_BLUR}px)` : 'none'
+      content.style.opacity = String(1 - progress)
 
       stripes.current.forEach((stripe, i) => {
         if (!stripe) return
