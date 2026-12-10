@@ -291,16 +291,34 @@ function HytzHero() {
         1.95,
       )
 
-      gsap.utils.toArray('.hero-particle').forEach((particle, i) => {
-        gsap.to(particle, {
-          y: i % 2 === 0 ? -18 : 18,
-          x: i % 2 === 0 ? 8 : -8,
-          duration: 2 + (i % 3),
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
+      const particles = gsap.utils.toArray('.hero-particle')
+      if (
+        particles.length &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        const tweens = particles.map((particle, i) =>
+          gsap.to(particle, {
+            y: i % 2 === 0 ? -18 : 18,
+            x: i % 2 === 0 ? 8 : -8,
+            duration: 2 + (i % 3),
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          }),
+        )
+
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: (self) => {
+            tweens.forEach((tween) => {
+              if (self.isActive) tween.resume()
+              else tween.pause()
+            })
+          },
         })
-      })
+      }
 
       ScrollTrigger.refresh()
     }, sectionRef)
@@ -321,6 +339,12 @@ function HytzHero() {
   }, [initialPoints, finalPoints, logoLayout])
 
   useLayoutEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+
     const tick = () => {
       const base = positionsRef.current
       const targets = targetOffsetsRef.current
@@ -369,8 +393,44 @@ function HytzHero() {
       })
     }
 
-    gsap.ticker.add(tick)
-    return () => gsap.ticker.remove(tick)
+    let active = false
+    let visible = false
+
+    const start = () => {
+      if (active) return
+      active = true
+      gsap.ticker.add(tick)
+    }
+
+    const stop = () => {
+      if (!active) return
+      active = false
+      gsap.ticker.remove(tick)
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting
+        if (visible && !document.hidden) start()
+        else stop()
+      },
+      { rootMargin: '80px' },
+    )
+    observer.observe(section)
+
+    const onVisibility = () => {
+      if (document.hidden) stop()
+      else if (visible) start()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    start()
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
+      stop()
+    }
   }, [])
 
   useLayoutEffect(() => {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Section from '../components/Section'
 import Icon from '../components/Icon'
@@ -12,19 +12,60 @@ const wrap = (n, total) => {
 
 export default function WorkSection() {
   const [active, setActive] = useState(3)
+  const sectionRef = useRef(null)
+  const visibleRef = useRef(false)
+  const hoverRef = useRef(false)
+  const focusRef = useRef(false)
   const total = showcase.length
 
   useEffect(() => {
+    const node = sectionRef.current
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting
+      },
+      { rootMargin: '80px' },
+    )
+    if (node) observer.observe(node)
+
     const timer = window.setInterval(() => {
-      if (document.hidden) return
+      if (!visibleRef.current || document.hidden) return
+      if (hoverRef.current || focusRef.current) return
+      if (reducedMotion.matches) return
       setActive((a) => (a + 1) % total)
     }, 3000)
-    return () => window.clearInterval(timer)
+
+    return () => {
+      observer.disconnect()
+      window.clearInterval(timer)
+    }
   }, [total])
 
   return (
-    <Section id="work" className="overflow-hidden bg-[var(--surface)]">
-      <div className="work-showcase mx-auto w-full max-w-[1200px] select-none px-6 text-[var(--ink)] sm:px-8">
+    <Section
+      id="work"
+      ref={sectionRef}
+      className="overflow-hidden bg-[var(--surface)]"
+    >
+      <div
+        className="work-showcase mx-auto w-full max-w-[1200px] select-none px-6 text-[var(--ink)] sm:px-8"
+        onPointerEnter={() => {
+          hoverRef.current = true
+        }}
+        onPointerLeave={() => {
+          hoverRef.current = false
+        }}
+        onFocusCapture={() => {
+          focusRef.current = true
+        }}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            focusRef.current = false
+          }
+        }}
+      >
         <div className="mb-2 flex items-end justify-between gap-6">
           <div>
             <h2 className="h2 max-w-[14ch]">Work that speaks for itself.</h2>

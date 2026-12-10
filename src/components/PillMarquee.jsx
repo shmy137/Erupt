@@ -34,43 +34,109 @@ function Pill({ item }) {
 
 /** mode: "scroll" moves with page scroll, "auto" moves continuously. */
 export default function PillMarquee({ mode = 'auto' }) {
+  const containerRef = useRef(null)
   const tracks = useRef([])
+  const widths = useRef([])
+  const frameRef = useRef(0)
+  const visibleRef = useRef(false)
+  const currentRef = useRef(undefined)
+  const lastRef = useRef(0)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return undefined
     }
 
-    let frame
-    let current
+    const container = containerRef.current
+    if (!container) return undefined
+
+    const measure = () => {
+      tracks.current.forEach((track, index) => {
+        widths.current[index] = track?.firstElementChild?.offsetWidth || 0
+      })
+    }
+
+    measure()
 
     const tick = (time) => {
-      const target = mode === 'scroll' ? window.scrollY * SCROLL_SPEED : time * AUTO_SPEED
+      const delta = lastRef.current
+        ? Math.min(64, time - lastRef.current)
+        : 0
+      lastRef.current = time
 
-      current =
-        mode === 'scroll' && current !== undefined
-          ? current + (target - current) * 0.08
-          : target
+      if (mode === 'scroll') {
+        const target = window.scrollY * SCROLL_SPEED
+        currentRef.current =
+          currentRef.current === undefined
+            ? target
+            : currentRef.current + (target - currentRef.current) * 0.08
+      } else {
+        currentRef.current = (currentRef.current || 0) + delta * AUTO_SPEED
+      }
 
-      tracks.current.forEach((track, i) => {
+      const current = currentRef.current
+
+      tracks.current.forEach((track, index) => {
         if (!track) return
-        const setWidth = track.firstElementChild?.offsetWidth
+        const setWidth = widths.current[index]
         if (!setWidth) return
-        const x = (current + i * 140) % setWidth
-        const shift = i % 2 === 0 ? -x : x - setWidth
+        const x = (current + index * 140) % setWidth
+        const shift = index % 2 === 0 ? -x : x - setWidth
         track.style.transform = `translate3d(${shift}px, 0, 0)`
       })
 
-      frame = requestAnimationFrame(tick)
+      frameRef.current = requestAnimationFrame(tick)
     }
 
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
+    const stop = () => {
+      if (frameRef.current) {
+        cancelAnimationFrame(frameRef.current)
+        frameRef.current = 0
+      }
+    }
+
+    const start = () => {
+      if (frameRef.current || !visibleRef.current) return
+      lastRef.current = 0
+      frameRef.current = requestAnimationFrame(tick)
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting
+        if (entry.isIntersecting) start()
+        else stop()
+      },
+      { rootMargin: '120px' },
+    )
+    observer.observe(container)
+
+    const resizeObserver = new ResizeObserver(measure)
+    tracks.current.forEach((track) => {
+      if (track?.firstElementChild) {
+        resizeObserver.observe(track.firstElementChild)
+      }
+    })
+
+    const onVisibility = () => {
+      if (document.hidden) stop()
+      else start()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    return () => {
+      stop()
+      observer.disconnect()
+      resizeObserver.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [mode])
 
   return (
-    <div className="flex w-full flex-col gap-6 overflow-hidden bg-[var(--ink)] py-12 md:gap-8 md:py-16 text-[var(--paper)]">
-
+    <div
+      ref={containerRef}
+      className="flex w-full flex-col gap-6 overflow-hidden bg-[var(--ink)] py-12 md:gap-8 md:py-16 text-[var(--paper)]"
+    >
       {ROWS.map((row, rowIndex) => (
         <div
           key={rowIndex}
