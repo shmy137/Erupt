@@ -322,7 +322,7 @@ export default function ClientRingSection() {
               {hovered}
             </>
           ) : (
-            <em className="font-medium text-[color-mix(in_srgb,var(--paper)_55%,transparent)] not-italic [@media(hover:none)]:text-0 [@media(hover:none)]:after:content-['Drag_to_turn_it,_tap_a_logo_to_see_who_it_is'] [@media(hover:none)]:after:text-[clamp(15px,1.2vw,19px)]">
+            <em className="font-medium text-[color-mix(in_srgb,var(--paper)_55%,transparent)] not-italic [@media(hover:none)]:text-[0px] [@media(hover:none)]:after:content-['Drag_to_turn_it,_tap_a_logo_to_see_who_it_is'] [@media(hover:none)]:after:text-[clamp(15px,1.2vw,19px)]">
               Drag to turn it, hover a logo to see who it is
             </em>
           )}
