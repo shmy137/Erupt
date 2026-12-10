@@ -198,6 +198,10 @@ p {
   scroll-margin-top: 96px;
 }
 
+.blinds-transition {
+  scroll-margin-top: 96px;
+}
+
 .section--surface {
   background: var(--surface);
 }

@@ -14,6 +14,7 @@ const clamp = (value) => Math.min(1, Math.max(0, value))
  * color: must match the background of the incoming section.
  */
 export default function BlindsTransition({
+  id,
   children,
   next,
   background = 'var(--surface, #ffffff)',
@@ -75,7 +76,7 @@ export default function BlindsTransition({
   }, [])
 
   return (
-    <div className="relative">
+    <div id={id} className="blinds-transition relative">
       <div
         ref={pinRef}
         className="sticky overflow-hidden"

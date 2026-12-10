@@ -152,6 +152,7 @@ export default function AboutSection() {
   return (
     <>
       <BlindsTransition
+        id="about"
         background="var(--ink)"
         color="var(--surface, #ffffff)"
         next={
@@ -190,7 +191,7 @@ export default function AboutSection() {
           </Section>
         }
       >
-        <Section id="about">
+        <Section>
           <PillMarquee />
         </Section>
       </BlindsTransition>
