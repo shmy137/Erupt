@@ -2,6 +2,7 @@
 import Section from '../components/Section'
 import RevealText from '../components/RevealText'
 import PillMarquee from '../components/PillMarquee'
+import ErrorBoundary from '../components/ErrorBoundary'
 import { board, ownerCardAssets } from '../data/board'
 import BlindsTransition from './BlindsTransition'
 
@@ -113,28 +114,30 @@ function OwnerLanyard({ person, index, enabled, unmountOnExit }) {
     <figure className="board-lanyard" ref={ref}>
       <div className="board-lanyard__stage">
         {enabled && ready ? (
-          <Suspense fallback={<LanyardFallback person={person} />}>
-            <Lanyard
-              frontImage={person.frontImage}
-              backImage={ownerCardAssets.backImage}
-              strapImage={ownerCardAssets.strapImage}
-              imageFit="cover"
-              cardColor="#ffffff"
-              finish="matte"
-              cornerRadius={0.28}
-              size={0.62}
-              anchor="center"
-              strapLength={0.48}
-              strapWidth={0.5}
-              metal="graphite"
-              gravity={1}
-              damping={0.9}
-              elasticity={0.15}
-              breeze={0}
-              interactive={false}
-              intro
-            />
-          </Suspense>
+          <ErrorBoundary fallback={<LanyardFallback person={person} />}>
+            <Suspense fallback={<LanyardFallback person={person} />}>
+              <Lanyard
+                frontImage={person.frontImage}
+                backImage={ownerCardAssets.backImage}
+                strapImage={ownerCardAssets.strapImage}
+                imageFit="cover"
+                cardColor="#ffffff"
+                finish="matte"
+                cornerRadius={0.28}
+                size={0.62}
+                anchor="center"
+                strapLength={0.48}
+                strapWidth={0.5}
+                metal="graphite"
+                gravity={1}
+                damping={0.9}
+                elasticity={0.15}
+                breeze={0}
+                interactive={false}
+                intro
+              />
+            </Suspense>
+          </ErrorBoundary>
         ) : (
           <LanyardFallback person={person} />
         )}

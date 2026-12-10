@@ -1961,6 +1961,18 @@ p {
   }
 }
 
+.load-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: clamp(48px, 8vw, 96px) var(--pad);
+}
+
+.load-error .lead {
+  margin: 0;
+}
+
 .not-found {
   padding-block: clamp(80px, 14vw, 180px);
 }
