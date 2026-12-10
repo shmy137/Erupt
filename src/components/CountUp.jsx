@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const DURATION = 1600
+gsap.registerPlugin(ScrollTrigger)
+
+const DURATION = 1.6
 
 function parseValue(value) {
   const match = String(value).match(/^(\d+)(.*)$/)
@@ -9,57 +12,43 @@ function parseValue(value) {
   return { target: Number(match[1]), suffix: match[2] }
 }
 
-function easeOutCubic(t) {
-  return 1 - Math.pow(1 - t, 3)
-}
-
 export default function CountUp({ value, className = '' }) {
-  const reduce = useReducedMotion()
   const ref = useRef(null)
   const { target, suffix } = parseValue(value)
-  const [display, setDisplay] = useState(0)
-  const started = useRef(false)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current
     if (!node) return undefined
 
-    let frame
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || started.current) return
-        started.current = true
-        observer.disconnect()
+    const mm = gsap.matchMedia()
 
-        // Keep the values at zero until the stats enter view, even when
-        // reduced motion is enabled. In that case, reveal the final value at once.
-        if (reduce) {
-          setDisplay(target)
-          return
-        }
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const counter = { value: 0 }
+      gsap.to(counter, {
+        value: target,
+        duration: DURATION,
+        ease: 'power3.out',
+        onUpdate: () => {
+          node.textContent = `${Math.round(counter.value)}${suffix}`
+        },
+        scrollTrigger: {
+          trigger: node,
+          start: 'top 80%',
+          once: true,
+        },
+      })
+    })
 
-        const start = performance.now()
-        const tick = (now) => {
-          const t = Math.min((now - start) / DURATION, 1)
-          setDisplay(Math.round(easeOutCubic(t) * target))
-          if (t < 1) frame = requestAnimationFrame(tick)
-        }
-        frame = requestAnimationFrame(tick)
-      },
-      { rootMargin: '0px 0px -80px 0px', threshold: 0.4 },
-    )
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      node.textContent = `${target}${suffix}`
+    })
 
-    observer.observe(node)
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-    }
-  }, [reduce, target])
+    return () => mm.revert()
+  }, [suffix, target])
 
   return (
     <span ref={ref} className={className} aria-label={String(value)}>
-      {display}
-      {suffix}
+      0{suffix}
     </span>
   )
 }

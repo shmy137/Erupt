@@ -1,6 +1,9 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { Fragment, useLayoutEffect, useMemo, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { buildTimeline } from '../lib/revealTimeline'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const normalize = (word) => word.toLowerCase().replace(/[^a-z0-9]/g, '')
 
@@ -10,63 +13,85 @@ const ACCENT_DIM = 'rgba(224, 138, 79, 0.32)'
 const ACCENT_LIT = '#e08a4f'
 const OFFSET = ['start 0.9', 'end 0.72']
 
-function HighlightWord({ word, start, end, progress, accent, isLast }) {
-  const reveal = useTransform(progress, [start, end], [0, 1], { clamp: true })
-  const color = useTransform(
-    reveal,
-    [0, 1],
-    accent ? [ACCENT_DIM, ACCENT_LIT] : [DIM, LIT],
-  )
+function scrollRange([start, end]) {
+  const startMatch = /^start\s+([\d.]+)$/.exec(start)
+  const endMatch = /^end\s+([\d.]+)$/.exec(end)
 
-  return (
-    <Fragment>
-      <motion.span
-        className={`highlight-word${accent ? ' highlight-word--accent' : ''}`}
-        style={{ color }}
-      >
-        {word}
-      </motion.span>
-      {isLast ? null : ' '}
-    </Fragment>
-  )
+  return {
+    start: startMatch ? `top ${Number(startMatch[1]) * 100}%` : 'top 90%',
+    end: endMatch ? `bottom ${Number(endMatch[1]) * 100}%` : 'bottom 72%',
+  }
 }
 
-function AnimatedHighlight({ text, highlightSet, className }) {
+export default function HighlightText({ text, highlight = [], className = '' }) {
   const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: OFFSET })
-  const words = buildTimeline(text)
+  const wordRefs = useRef([])
+  const words = useMemo(() => buildTimeline(text), [text])
+  const highlightSet = useMemo(
+    () => new Set(highlight.map(normalize)),
+    [highlight],
+  )
+
+  useLayoutEffect(() => {
+    const node = ref.current
+    if (!node) return undefined
+
+    const elements = wordRefs.current.filter(Boolean)
+    if (!elements.length) return undefined
+
+    const range = scrollRange(OFFSET)
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      node.classList.remove('is-lit')
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: node,
+          start: range.start,
+          end: range.end,
+          scrub: true,
+        },
+      })
+
+      words.forEach((entry, index) => {
+        const accent = highlightSet.has(normalize(entry.word))
+        timeline.fromTo(
+          elements[index],
+          { color: accent ? ACCENT_DIM : DIM },
+          {
+            color: accent ? ACCENT_LIT : LIT,
+            ease: 'none',
+            duration: entry.end - entry.start,
+          },
+          entry.start,
+        )
+      })
+    })
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      node.classList.add('is-lit')
+      gsap.set(elements, { clearProps: 'color' })
+
+      return () => {
+        node.classList.remove('is-lit')
+      }
+    })
+
+    return () => mm.revert()
+  }, [highlightSet, words])
 
   return (
     <p ref={ref} className={`highlight-text${className ? ` ${className}` : ''}`}>
-      {words.map((entry, index) => (
-        <HighlightWord
-          key={`${entry.word}-${index}`}
-          word={entry.word}
-          start={entry.start}
-          end={entry.end}
-          progress={scrollYProgress}
-          accent={highlightSet.has(normalize(entry.word))}
-          isLast={index === words.length - 1}
-        />
-      ))}
-    </p>
-  )
-}
-
-function StaticHighlight({ text, highlightSet, className, innerRef }) {
-  const words = buildTimeline(text)
-
-  return (
-    <p
-      ref={innerRef}
-      className={`highlight-text is-lit${className ? ` ${className}` : ''}`}
-    >
       {words.map((entry, index) => {
         const accent = highlightSet.has(normalize(entry.word))
         return (
           <Fragment key={`${entry.word}-${index}`}>
             <span
               className={`highlight-word${accent ? ' highlight-word--accent' : ''}`}
+              ref={(element) => {
+                wordRefs.current[index] = element
+              }}
             >
               {entry.word}
             </span>
@@ -75,50 +100,5 @@ function StaticHighlight({ text, highlightSet, className, innerRef }) {
         )
       })}
     </p>
-  )
-}
-
-export default function HighlightText({ text, highlight = [], className = '' }) {
-  const reduce = useReducedMotion()
-  const ref = useRef(null)
-  const [active, setActive] = useState(false)
-  const highlightSet = new Set(highlight.map(normalize))
-
-  useEffect(() => {
-    if (reduce || active) return undefined
-    const node = ref.current
-    if (!node) return undefined
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setActive(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '240px' },
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [reduce, active])
-
-  if (reduce || !active) {
-    return (
-      <StaticHighlight
-        innerRef={ref}
-        text={text}
-        highlightSet={highlightSet}
-        className={className}
-      />
-    )
-  }
-
-  return (
-    <AnimatedHighlight
-      text={text}
-      highlightSet={highlightSet}
-      className={className}
-    />
   )
 }
