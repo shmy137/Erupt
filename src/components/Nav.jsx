@@ -1,5 +1,6 @@
 ﻿import { Link, useLocation } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import Wordmark from './Wordmark'
 import Button from './Button'
 import Icon from './Icon'
@@ -52,10 +53,54 @@ function useActiveSection(pathname) {
 export default function Nav() {
   const [menuPath, setMenuPath] = useState(null)
   const [aboutReached, setAboutReached] = useState(false)
+  const headerRef = useRef(null)
   const location = useLocation()
   const isHome = location.pathname === '/'
   const open = menuPath === location.pathname
   const active = useActiveSection(location.pathname)
+
+  useLayoutEffect(() => {
+    if (!isHome) return undefined
+
+    const header = headerRef.current
+    if (!header) return undefined
+
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      header.style.transition = 'none'
+      header.style.pointerEvents = 'auto'
+      gsap.fromTo(
+        header,
+        { yPercent: -100, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.6,
+          delay: 0.05,
+          ease: 'power3.out',
+        },
+      )
+
+      return () => {
+        header.style.transition = ''
+        header.style.pointerEvents = ''
+      }
+    })
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      header.style.transition = 'none'
+      header.style.pointerEvents = 'auto'
+      gsap.set(header, { yPercent: 0, opacity: 1 })
+
+      return () => {
+        header.style.transition = ''
+        header.style.pointerEvents = ''
+      }
+    })
+
+    return () => mm.revert()
+  }, [isHome])
 
   useEffect(() => {
     if (!isHome) return undefined
@@ -91,10 +136,9 @@ export default function Nav() {
 
   return (
     <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+    
       <header
+        ref={headerRef}
         className={`nav${isHome ? ' nav--home' : ''}${isHome && aboutReached ? ' is-visible' : ''}`}
       >
         <div className="wrap nav__inner">

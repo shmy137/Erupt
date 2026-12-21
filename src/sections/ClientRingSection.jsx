@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { clients } from '../data/clients'
 import { clamp, easeInOut, easeOut, lerp } from '../lib/math'
 
@@ -24,10 +24,7 @@ export default function ClientRingSection() {
       window.matchMedia('(max-width: 760px)').matches,
   )
 
-  const shownClients = useMemo(
-    () => (compact ? clients.filter((_, index) => index % 2 === 0) : clients),
-    [compact],
-  )
+  const shownClients = clients
 
   useEffect(() => {
     reducedMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -62,6 +59,11 @@ export default function ClientRingSection() {
     let cardDrop = null
     let lastCount = null
     let sectionDrop = null
+    let autoCount = 0
+    let autoDrop = 0
+    let userScrolled = false
+    let startScrollY = window.scrollY
+    let autoStarted = false
 
     const frameInterval = compact ? 1000 / 30 : 0
 
@@ -76,11 +78,14 @@ export default function ClientRingSection() {
       const width = stage.clientWidth
       const height = stage.clientHeight
       const isCompact = width < 760
-      const rows = isCompact ? 4 : 2
+      const rows = isCompact ? 3 : 2
       const perRow = Math.ceil(cards.length / rows)
-      const tileWidth = Math.min(340, Math.max(140, width * (isCompact ? 0.5 : 0.2)))
-      const radius = (perRow * tileWidth * 1.12) / (2 * Math.PI)
-      const perspective = radius * 0.6
+      const tileWidth = Math.min(
+        isCompact ? 220 : 340,
+        Math.max(isCompact ? 132 : 140, width * (isCompact ? 0.42 : 0.2)),
+      )
+      const radius = (perRow * tileWidth * (isCompact ? 1.34 : 1.12)) / (2 * Math.PI)
+      const perspective = radius * (isCompact ? 0.78 : 0.6)
       metrics = {
         height,
         rows,
@@ -90,7 +95,7 @@ export default function ClientRingSection() {
         perspective,
         far:
           (2 * radius * perspective) /
-            Math.min(width * (isCompact ? 0.8 : 0.4), height * 0.95) -
+            Math.min(width * (isCompact ? 0.96 : 0.4), height * 0.95) -
           perspective,
         bump: perspective * (1 - 1 / (isCompact ? 1.06 : 1.3)),
       }
@@ -113,10 +118,18 @@ export default function ClientRingSection() {
 
       const travel = geometry.height - window.innerHeight
       const raw = travel > 0 ? clamp((window.scrollY - geometry.top) / travel) : 0
-      const countProgress = easeOut(clamp(raw / 0.26))
-      const drop = easeInOut(clamp((raw - 0.3) / 0.32))
       const delta = Math.min(0.1, (time - (draw.last || time)) / 1000)
       draw.last = time
+
+      if (!userScrolled && Math.abs(window.scrollY - startScrollY) > 24) userScrolled = true
+
+      if (autoStarted && !userScrolled) {
+        if (autoCount < 1) autoCount = Math.min(1, autoCount + delta / 1.6)
+        else if (autoDrop < 1) autoDrop = Math.min(1, autoDrop + delta / 1.1)
+      }
+
+      const countProgress = easeOut(clamp(Math.max(raw / 0.26, autoCount)))
+      const drop = easeInOut(clamp(Math.max((raw - 0.3) / 0.32, autoDrop)))
 
       if (!reducedMotion.current) angle += (delta * 360 * Math.max(0.15, drop)) / 140
       if (Math.abs(velocity) > 0.01) {
@@ -127,10 +140,10 @@ export default function ClientRingSection() {
       const dropKey = drop.toFixed(3)
       const depth = lerp(-metrics.far, -metrics.radius, drop)
       const tilt = lerp(-26, -4, drop)
+      const baseRise = metrics.rows > 4 ? 0.11 : metrics.rows > 2 ? 0.075 : 0.06
       const rise = lerp(
         metrics.height * 0.1,
-        metrics.height * (metrics.rows > 2 ? 0.075 : 0.06) -
-          metrics.radius * Math.sin((4 * Math.PI) / 180),
+        metrics.height * baseRise - metrics.radius * Math.sin((4 * Math.PI) / 180),
         drop,
       )
 
@@ -179,7 +192,13 @@ export default function ClientRingSection() {
       ([entry]) => {
         visible = entry.isIntersecting
         if (!metrics) setup()
-        if (visible) measureGeometry()
+        if (visible) {
+          measureGeometry()
+          if (!autoStarted) {
+            autoStarted = true
+            startScrollY = window.scrollY
+          }
+        }
         if (visible && !frame && !reducedMotion.current) {
           draw.last = performance.now()
           lastRender = 0

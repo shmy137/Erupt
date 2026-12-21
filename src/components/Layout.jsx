@@ -19,7 +19,7 @@ export default function Layout() {
           </Suspense>
         </ErrorBoundary>
       </main>
-      <Footer />
+      <Footer minimal={location.pathname.startsWith('/services/')} />
     </>
   )
 }

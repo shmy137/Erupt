@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import './HytzHero.css'
+import './EruptHero.css'
 
 gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
@@ -197,7 +197,9 @@ function HytzHero() {
     const dots = gsap.utils.toArray('.node-dot')
     const labels = gsap.utils.toArray('.node-label')
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.set(lines, { opacity: 0 })
       gsap.set(headingRef.current, { opacity: 0, y: 45 })
       gsap.set(logoRef.current, { opacity: 0, scale: 0.92, x: logoLayout.shift })
@@ -238,20 +240,16 @@ function HytzHero() {
         tl.to(line, { opacity: 0.85, duration: 0.5, ease: 'power2.out' }, 0.25)
       })
 
+      tl.set(headingRef.current, { opacity: 0, y: 45 }, 0)
       tl.to(
         headingRef.current,
-        { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' },
-        0.4,
+        { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' },
+        0.12,
       )
 
       tl.to(scrollRef.current, { opacity: 0, duration: 0.3 }, 0.5)
 
-      tl.to(
-        headingRef.current,
-        { opacity: 0, y: -30, duration: 0.25, ease: 'power2.in' },
-        1,
-      )
-
+      tl.to(headingRef.current, { opacity: 0, y: -30, duration: 0.22, ease: 'power2.in' }, 0.95)
       tl.to(labels, { opacity: 0, duration: 0.25, ease: 'power2.in' }, 1)
 
       positions.forEach((point, i) => {
@@ -292,10 +290,7 @@ function HytzHero() {
       )
 
       const particles = gsap.utils.toArray('.hero-particle')
-      if (
-        particles.length &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) {
+      if (particles.length) {
         const tweens = particles.map((particle, i) =>
           gsap.to(particle, {
             y: i % 2 === 0 ? -18 : 18,
@@ -321,7 +316,30 @@ function HytzHero() {
       }
 
       ScrollTrigger.refresh()
-    }, sectionRef)
+    })
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      gsap.set(lines, { opacity: 0 })
+      gsap.set(headingRef.current, { opacity: 1, y: 0 })
+      gsap.set(logoRef.current, { opacity: 0 })
+      gsap.set(wordmarkRef.current, { opacity: 0 })
+
+      positions.forEach((point, i) => {
+        const node = nodeRefs.current[i]
+        if (node) {
+          node.setAttribute('transform', `translate(${point.x}, ${point.y})`)
+        }
+      })
+
+      connections.forEach(([from, to], index) => {
+        const line = lineRefs.current[index]
+        if (!line) return
+        line.setAttribute('x1', positions[from].x)
+        line.setAttribute('y1', positions[from].y)
+        line.setAttribute('x2', positions[to].x)
+        line.setAttribute('y2', positions[to].y)
+      })
+    })
 
     let cancelled = false
     if (document.fonts?.ready) {
@@ -334,7 +352,7 @@ function HytzHero() {
 
     return () => {
       cancelled = true
-      ctx.revert()
+      mm.revert()
     }
   }, [initialPoints, finalPoints, logoLayout])
 
@@ -535,7 +553,7 @@ function HytzHero() {
       </svg>
 
       <div className="hero-content">
-        <h1 ref={headingRef}>
+        <h1 ref={headingRef} style={{ opacity: 0 }}>
           Make them look. <span>Make them remember</span>
         </h1>
       </div>

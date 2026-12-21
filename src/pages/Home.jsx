@@ -4,11 +4,11 @@ import Section from '../components/Section'
 import Diagram360 from '../components/Diagram360'
 import HighlightText from '../components/HighlightText'
 import RevealText from '../components/RevealText'
-import HytzHero from '../sections/HytzHero'
+import EruptHero from '../sections/EruptHero'
 import AboutSection from '../sections/AboutSection'
 import WorkSection from '../sections/WorkSection'
 import ClientRingSection from '../sections/ClientRingSection'
-import ContactSection from '../sections/ContactSection'
+import TestimonialSection from '../sections/TestimonialSection'
 import { consumePendingSection, scrollToSection } from '../lib/sectionScroll'
 import { pageMeta } from '../data/site'
 
@@ -23,7 +23,7 @@ export default function Home() {
       <PageMeta {...pageMeta.home} />
 
       <div className="home-flow">
-        <HytzHero />
+        <EruptHero />
 
         <AboutSection />
 
@@ -31,17 +31,17 @@ export default function Home() {
           <div className="wrap split split--wide">
             <div className="split__left">
               <p className="eyebrow">
-                <RevealText text="Services" />
+                <RevealText text="The 360° system" />
               </p>
               <RevealText
                 as="h2"
                 className="h2 h2--inverse"
-                text="The whole brand, in one system."
+                text="Not services. A full-force brand machine."
               />
               <HighlightText
                 className="highlight-text--inverse"
-                text="One team plans the whole brand, makes the content, runs the ads, builds the site and prints the hoarding."
-                highlight={['one', 'team', 'whole', 'brand']}
+                text="Strategy, design, content, ads, web, and print, all moving as one. So people don't just see you. They remember you."
+                highlight={['one', 'see', 'you', 'remember', 'you']}
               />
             </div>
             <div className="split__right">
@@ -52,10 +52,7 @@ export default function Home() {
 
         <WorkSection />
         <ClientRingSection />
-      </div>
-
-      <div id="contact" className="home-reveal">
-        <ContactSection />
+        <TestimonialSection />
       </div>
     </>
   )

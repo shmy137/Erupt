@@ -114,7 +114,7 @@ export default function AboutSection() {
         }
       >
         <Section>
-          <PillMarquee />
+          <PillMarquee line="We make brands impossible to ignore." highlight={['impossible', 'to', 'ignore.']} /> 
         </Section>
       </BlindsTransition>
     </>

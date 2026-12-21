@@ -1,0 +1,549 @@
+/* ===== The picker (spec — verbatim) ===== */
+.proto-picker {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 8px 24px rgba(0, 0, 0, 0.24),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.proto-picker-highlight {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.proto-picker[data-ready] .proto-picker-highlight {
+  transition:
+    transform 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    width 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-picker[data-ready] .proto-picker-highlight { transition: none; }
+}
+
+.proto-picker-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proto-picker-item:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.proto-picker-item:active {
+  transform: scale(0.97);
+}
+
+.proto-picker-item:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+
+.proto-picker-item[data-active] {
+  color: #fff;
+}
+
+.proto-picker-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.proto-picker-replay {
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.proto-picker[data-position="top"] {
+  bottom: auto;
+  top: 24px;
+}
+
+/* ===== Harness context (stands in for the real neighbours) ===== */
+.proto-context {
+  background: var(--black);
+}
+
+.proto-context--top {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  padding: 40px var(--pad) 34px;
+}
+
+.proto-context--top p {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(15px, 1.2vw, 19px);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--paper) 55%, transparent);
+}
+
+.proto-context--bottom {
+  min-height: 260px;
+}
+
+/* ============================================================
+   Variant 1 — Signed ledger
+   Axis: the signature is the reveal moment
+   ============================================================ */
+.sg__list {
+  border-top: 1px solid var(--line);
+}
+
+.sg__row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(150px, 230px);
+  gap: clamp(18px, 3vw, 48px);
+  align-items: start;
+  padding-block: clamp(26px, 3vw, 42px);
+  border-bottom: 1px solid var(--line);
+}
+
+.sg__idx {
+  padding-top: 0.6em;
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+}
+
+.sg__row:hover .sg__idx {
+  color: var(--accent);
+}
+
+.sg__quote {
+  margin: 0;
+  max-width: 31ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.sg__sign {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  padding-top: 0.35em;
+  text-align: right;
+}
+
+.sg__name {
+  display: inline-block;
+  font-family: var(--font-hand);
+  font-size: clamp(1.75rem, 2.2vw, 2.25rem);
+  line-height: 1;
+  color: var(--accent);
+}
+
+.sg__stroke {
+  width: clamp(122px, 12vw, 170px);
+  height: 9px;
+  color: var(--accent);
+  overflow: visible;
+}
+
+.sg__meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  transition: color 0.2s var(--ease);
+}
+
+.sg__row:hover .sg__meta {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .sg__row {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 14px 18px;
+  }
+
+  .sg__sign {
+    grid-column: 2;
+    align-items: flex-start;
+    padding-top: 0;
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .sg__row {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 12px 14px;
+  }
+
+  .sg__quote {
+    max-width: none;
+  }
+}
+
+/* ============================================================
+   Variant 2 — Filed statements + thread
+   Axis: geometry — a spine the statements hang from, stepped indents
+   ============================================================ */
+.ft__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ft__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 44px);
+  padding-block: clamp(24px, 2.8vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.ft__row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.ft__thread {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  width: 1px;
+  background: var(--line);
+  transform: scaleY(1);
+  transform-origin: top;
+}
+
+.ft__rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding-top: 4px;
+}
+
+.ft__dot {
+  width: 9px;
+  height: 9px;
+  margin-left: 0;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 30%, transparent);
+  transition: box-shadow 0.3s var(--ease);
+}
+
+.ft__row:hover .ft__dot {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.ft__idx {
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+}
+
+.ft__row:hover .ft__idx {
+  color: var(--accent);
+}
+
+.ft__body {
+  min-width: 0;
+  transition: transform 0.35s var(--ease);
+}
+
+.ft__row:nth-child(even) .ft__body {
+  margin-left: clamp(16px, 4vw, 64px);
+}
+
+.ft__quote {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.ft__by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 16px;
+}
+
+.ft__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.2s var(--ease);
+}
+
+.ft__row:hover .ft__name {
+  color: var(--accent);
+}
+
+.ft__role {
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .ft__row {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .ft__row:nth-child(even) .ft__body {
+    margin-left: clamp(8px, 4vw, 28px);
+  }
+
+  .ft__quote {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .ft__row {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* ============================================================
+   Variant 3 — Rubber stamp
+   Axis: interaction — a quiet ledger that thuds a stamp on hover
+   ============================================================ */
+.rs__labels {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(130px, 190px) clamp(140px, 14vw, 186px);
+  gap: clamp(14px, 2vw, 28px);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rs__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) minmax(130px, 190px) clamp(140px, 14vw, 186px);
+  gap: clamp(14px, 2vw, 28px);
+  align-items: center;
+  margin-inline: -14px;
+  padding: clamp(16px, 1.8vw, 24px) 14px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.25s var(--ease);
+}
+
+.rs__row:hover,
+.rs__row:focus-visible {
+  background: color-mix(in srgb, var(--accent-soft) 55%, transparent);
+}
+
+.rs__idx {
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+}
+
+.rs__row:hover .rs__idx,
+.rs__row:focus-visible .rs__idx {
+  color: var(--accent);
+}
+
+.rs__quote {
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  transition: color 0.2s var(--ease);
+}
+
+.rs__row:hover .rs__quote,
+.rs__row:focus-visible .rs__quote {
+  color: var(--ink);
+}
+
+.rs__by {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rs__name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.rs__role {
+  color: var(--muted);
+}
+
+.rs__stamp-cell {
+  position: relative;
+  align-self: stretch;
+  min-height: 62px;
+}
+
+.rs__stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  padding: 5px;
+  border: 2px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--paper) 62%, transparent);
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-6.5deg) scale(1.45);
+  transition:
+    opacity 160ms ease-out,
+    transform 260ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.rs__row:hover .rs__stamp,
+.rs__row:focus-visible .rs__stamp {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-6.5deg) scale(1);
+}
+
+.rs__stamp-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.rs__stamp-co {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rs__stamp-tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs__stamp {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .rs__labels {
+    grid-template-columns: 32px minmax(0, 1fr) clamp(120px, 22vw, 160px);
+  }
+
+  .rs__labels span:last-child {
+    display: none;
+  }
+
+  .rs__row {
+    grid-template-columns: 32px minmax(0, 1fr) clamp(120px, 22vw, 160px);
+    gap: 8px 16px;
+  }
+
+  .rs__stamp-cell {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .rs__labels {
+    display: none;
+  }
+
+  .rs__row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .rs__quote {
+    grid-column: 2;
+    max-width: none;
+  }
+
+  .rs__by {
+    grid-column: 2;
+  }
+
+  .rs__stamp-cell {
+    position: absolute;
+    top: 12px;
+    right: 0;
+    min-height: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .rs__stamp {
+    top: 0;
+    left: 0;
+    transform: translate(0, -40%) rotate(-6.5deg) scale(1.3);
+  }
+
+  .rs__row:hover .rs__stamp,
+  .rs__row:focus-visible .rs__stamp {
+    transform: translate(0, -40%) rotate(-6.5deg) scale(1);
+  }
+}
