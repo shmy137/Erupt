@@ -1,171 +1,224 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import Section from '../components/Section'
-import Icon from '../components/Icon'
-import { showcase } from '../data/showcase'
-import './WorkSection.css'
+import { useEffect, useState, useRef } from "react";
+import "./WorkSection.css";
+
+const DOOR_VIDEO = "/assets/DOORGALLERYFINALOUT.mp4";
+
+const SLIDES = [
+  { id: 1, img: "https://picsum.photos/seed/bl-food/400/560" },
+  { id: 2, img: "https://picsum.photos/seed/bl-people/400/560" },
+  { id: 3, img: "https://picsum.photos/seed/bl-cliff/400/560" },
+  { id: 4, video: DOOR_VIDEO },
+  { id: 5, img: "https://picsum.photos/seed/bl-fruit/400/560" },
+  { id: 6, img: "https://picsum.photos/seed/bl-woman/400/560" },
+  { id: 7, img: "https://picsum.photos/seed/bl-road/400/560" },
+  { id: 8, img: "https://picsum.photos/seed/bl-city/400/560" },
+];
 
 const wrap = (n, total) => {
-  const half = total / 2
-  return ((((n + half) % total) + total) % total) - half
-}
+  const half = total / 2;
+  return ((((n + half) % total) + total) % total) - half;
+};
 
-export default function WorkSection() {
-  const [active, setActive] = useState(3)
-  const sectionRef = useRef(null)
-  const visibleRef = useRef(false)
-  const hoverRef = useRef(false)
-  const focusRef = useRef(false)
-  const total = showcase.length
+export default function App() {
+  const [active, setActive] = useState(3);
+  const [videoOpen, setVideoOpen] = useState(false);
 
+  const videoRef = useRef(null);
+  const modalVideoRef = useRef(null);
+
+  // Auto advance carousel
   useEffect(() => {
-    const node = sectionRef.current
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (videoOpen) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visibleRef.current = entry.isIntersecting
-      },
-      { rootMargin: '80px' },
-    )
-    if (node) observer.observe(node)
+    const t = setInterval(() => {
+      setActive((a) => (a + 1) % SLIDES.length);
+    }, 3000);
 
-    const timer = window.setInterval(() => {
-      if (!visibleRef.current || document.hidden) return
-      if (hoverRef.current || focusRef.current) return
-      if (reducedMotion.matches) return
-      setActive((a) => (a + 1) % total)
-    }, 3000)
+    return () => clearInterval(t);
+  }, [videoOpen]);
 
-    return () => {
-      observer.disconnect()
-      window.clearInterval(timer)
+  // Play carousel video only when centered
+  useEffect(() => {
+    const video = videoRef.current;
+
+    if (!video) return;
+
+    if (SLIDES[active]?.video && !videoOpen) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
     }
-  }, [total])
+  }, [active, videoOpen]);
+
+  // Start modal video when opened
+  useEffect(() => {
+    if (videoOpen && modalVideoRef.current) {
+      modalVideoRef.current.play().catch(() => {});
+    }
+  }, [videoOpen]);
+
+  // Close popup with Escape
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") setVideoOpen(false);
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
 
   return (
-    <Section
-      id="work"
-      ref={sectionRef}
-      className="overflow-hidden bg-[var(--surface)]"
-    >
-      <div
-        className="work-showcase mx-auto w-full max-w-[1200px] select-none px-6 text-[var(--ink)] sm:px-8"
-        onPointerEnter={() => {
-          hoverRef.current = true
-        }}
-        onPointerLeave={() => {
-          hoverRef.current = false
-        }}
-        onFocusCapture={() => {
-          focusRef.current = true
-        }}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            focusRef.current = false
-          }
-        }}
-      >
-        <div className="mb-2 flex items-end justify-between gap-6">
-          <div>
-            <h2 className="h2 max-w-[14ch]">Work that speaks for itself.</h2>
-          </div>
-          <div className="hidden gap-3 sm:flex">
-            <button type="button" className="btn btn--ghost btn--icon" aria-label="Previous work" onClick={() => setActive((a) => (a - 1 + total) % total)}>
-              <Icon name="arrow" size={16} className="rotate-180" />
-            </button>
-            <button type="button" className="btn btn--ghost btn--icon" aria-label="Next work" onClick={() => setActive((a) => (a + 1) % total)}>
-              <Icon name="arrow" size={16} />
-            </button>
-          </div>
-        </div>
+    <section className="hero">
+      {/* HERO COPY */}
+      <div className="hero-copy">
+        <span className="badge">
+          Join over 100,000 happy creators
+        </span>
 
-        <div className="work-stage">
-          <div className="work-note work-note--right" aria-hidden="true">
-            <span>Tap to explore</span>
-            <svg width="70" height="50" viewBox="0 0 70 50" fill="none">
-              <path d="M62 4C60 28 38 40 8 40M8 40l10-8M8 40l11 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          <svg className="work-note work-note--left" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-            <path d="M3 4l7 5M3 12l8 2M12 3l-1 7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        <h1>
+          Engage Audiences
+          <br />
+          with Stunning Videos
+        </h1>
+
+        <p>
+          Boost Your Brand with High-Impact Short Videos from our expert content
+          creators. Our team is ready to propel your business forward
+        </p>
+
+        <div className="note note-right">
+          <span>Elevate<br />your brand</span>
+
+          <svg width="70" height="50" viewBox="0 0 70 50" fill="none">
+            <path
+              d="M62 4C60 28 38 40 8 40M8 40l10-8M8 40l11 7"
+              stroke="#222"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
-          {showcase.map((item, index) => {
-            const offset = wrap(index - active, total)
-            const abs = Math.abs(offset)
-            const hidden = abs > 3.5
-            const isCenter = offset === 0
-
-            return (
-              <article
-                key={item.slug}
-                role="button"
-                tabIndex={hidden ? -1 : 0}
-                aria-label={item.title}
-                aria-hidden={hidden}
-                onClick={() => setActive(index)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    setActive(index)
-                  }
-                }}
-                className="work-card"
-                style={{
-                  transform: `
-                    translateX(${offset * 175}px)
-                    translateZ(${Math.pow(abs, 1.6) * 55}px)
-                    rotateY(${offset * -16}deg)
-                  `,
-                  opacity: hidden ? 0 : 1,
-                  zIndex: 10 - Math.round(abs),
-                  pointerEvents: hidden ? 'none' : 'auto',
-                  background: item.image ? 'var(--ink)' : item.bg || 'var(--ink)',
-                  color: item.image ? 'var(--paper)' : item.ink || 'var(--paper)',
-                }}
-              >
-                <img
-                  className="work-card__img"
-                  src={item.image}
-                  alt={item.imageAlt || item.title}
-                  width={340}
-                  height={580}
-                  loading="lazy"
-                  decoding="async"
-                  draggable="false"
-                />
-                <div className="work-card__shade" />
-
-                <div className="work-card__body">
-                  <p className="work-card__num">
-                    {item.number || String(index + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className="work-card__title">{item.title}</h3>
-                  <p className="work-card__text">{item.text}</p>
-                  <Link
-                    to={`/work/${item.slug}`}
-                    onClick={(event) => event.stopPropagation()}
-                    tabIndex={hidden || !isCenter ? -1 : 0}
-                    className="work-card__link"
-                  >
-                    View case study
-                    <Icon name="arrow" size={12} />
-                  </Link>
-                </div>
-              </article>
-            )
-          })}
         </div>
 
-        <div className="mt-6 flex justify-center gap-3 sm:hidden">
-          <button type="button" className="btn btn--ghost btn--icon" aria-label="Previous work" onClick={() => setActive((a) => (a - 1 + total) % total)}>
-            <Icon name="arrow" size={16} className="rotate-180" />
-          </button>
-          <button type="button" className="btn btn--ghost btn--icon" aria-label="Next work" onClick={() => setActive((a) => (a + 1) % total)}>
-            <Icon name="arrow" size={16} />
-          </button>
-        </div>
+        <svg
+          className="note-left"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+        >
+          <path
+            d="M3 4l7 5M3 12l8 2M12 3l-1 7"
+            stroke="#222"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+        </svg>
       </div>
-    </Section>
-  )
+
+      {/* 3D CAROUSEL */}
+      <div className="stage">
+        {SLIDES.map((s, i) => {
+          const offset = wrap(i - active, SLIDES.length);
+          const abs = Math.abs(offset);
+          const isCenter = offset === 0;
+          const hidden = abs > 3.5;
+
+          const style = {
+            transform: `
+              translateX(${offset * 175}px)
+              translateZ(${Math.pow(abs, 1.6) * 55}px)
+              rotateY(${offset * -16}deg)
+            `,
+            opacity: hidden ? 0 : 1,
+            zIndex: 10 - Math.round(abs),
+          };
+
+          return (
+            <article
+              key={s.id}
+              className={`card ${isCenter ? "is-center" : ""}`}
+              style={style}
+              onClick={() => setActive(i)}
+            >
+              {s.video ? (
+                isCenter ? (
+                  <div
+                    className="carousel-video-wrapper"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setVideoOpen(true);
+                    }}
+                  >
+                    <video
+                      ref={videoRef}
+                      src={s.video}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      className="carousel-video"
+                    />
+
+                    <button className="video-expand" aria-label="Expand video">
+                      <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="2"
+                      >
+                        <path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" />
+                      </svg>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="video-placeholder" />
+                )
+              ) : (
+                <img
+                  src={s.img}
+                  alt=""
+                  draggable="false"
+                  loading="lazy"
+                />
+              )}
+            </article>
+          );
+        })}
+      </div>
+
+      {/* VIDEO POPUP */}
+      {videoOpen && (
+        <div
+          className="video-modal"
+          onClick={() => setVideoOpen(false)}
+        >
+          <button
+            className="video-close"
+            onClick={() => setVideoOpen(false)}
+            aria-label="Close video"
+          >
+            &times;
+          </button>
+
+          <video
+            ref={modalVideoRef}
+            src={DOOR_VIDEO}
+            autoPlay
+            controls
+            playsInline
+            preload="auto"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+
+   
+
+    </section>
+  );
 }

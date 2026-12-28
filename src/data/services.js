@@ -69,7 +69,7 @@ export const services = [
   },
   {
     id: 'web',
-    number: '04',
+    number: '05',
     title: 'Website & Digital Solutions',
     short: 'Fast, clear websites built to sell, rank and stay easy to run.',
     description:
@@ -91,7 +91,7 @@ export const services = [
   },
   {
     id: 'print',
-    number: '05',
+    number: '06',
     title: 'Printing & Advertising Solutions',
     short: 'Print, signage, vehicle branding and outdoor media that carry the brand into the street.',
     description:
@@ -112,7 +112,7 @@ export const services = [
   },
   {
     id: 'performance',
-    number: '06',
+    number: '07',
     title: 'Performance Marketing',
     short: 'Paid campaigns built around leads, sales and the numbers behind them.',
     description:
@@ -128,7 +128,7 @@ export const services = [
   },
   {
     id: 'startup',
-    number: '07',
+    number: '04',
     title: 'Startup Support & Business Setup',
     short: 'Registration, licences, branding and the digital launch, handled in one place.',
     description:

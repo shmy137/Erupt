@@ -2447,11 +2447,33 @@ p {
 
 @media (max-width: 520px) {
   .board-lanyard-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .board-lanyard__stage {
-    height: 340px;
+    height: 216px;
+  }
+
+  .board-lanyard__strap {
+    top: 0;
+    width: 18px;
+    height: 27%;
+    margin-left: -9px;
+  }
+
+  .board-lanyard__strap::after {
+    bottom: -6px;
+    width: 16px;
+    height: 16px;
+    margin-right: -8px;
+    border-width: 2px;
+  }
+
+  .board-lanyard__card {
+    top: 30%;
+    width: min(68%, 115px);
+    border-radius: 10px;
   }
 }
 

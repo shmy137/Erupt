@@ -87,7 +87,6 @@
   pointer-events: none;
   user-select: none;
   will-change: transform, opacity, clip-path;
-  filter: drop-shadow(0 14px 24px color-mix(in srgb, var(--accent) 22%, transparent));
 }
 
 /* Scroll indicator */

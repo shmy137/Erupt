@@ -24,7 +24,7 @@ const connections = [
 ]
 
 const CHEVRON_RATIO = 867 / 837
-const WORD_RATIO = 1740 / 673
+const WORD_RATIO = 1878 / 837
 
 const nodeTargets = [
   { x: 0.49, y: 0.02 },
@@ -575,8 +575,8 @@ function HytzHero() {
       <img
         ref={wordmarkRef}
         className="hero-wordmark"
-        src="/assets/erupt-wordmark.png"
-        alt="ERUPT"
+        src="/images/LOGO-13.png"
+        alt="LOGO-13"
         draggable={false}
         style={{
           left: logoLayout.word.left,
