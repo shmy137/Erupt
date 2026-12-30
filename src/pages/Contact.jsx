@@ -83,6 +83,28 @@ export default function Contact() {
                 </li>
                 <li>
                   <span className="contact-list__icon">
+                    <Icon name="instagram" size={20} />
+                  </span>
+                  <div>
+                    <span className="contact-list__label">Instagram</span>
+                    <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer">
+                      Follow on Instagram
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <span className="contact-list__icon">
+                    <Icon name="linkedin" size={20} />
+                  </span>
+                  <div>
+                    <span className="contact-list__label">LinkedIn</span>
+                    <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer">
+                      Connect on LinkedIn
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <span className="contact-list__icon">
                     <Icon name="pin" size={20} />
                   </span>
                   <div>
@@ -98,8 +120,11 @@ export default function Contact() {
               </ul>
 
               <div className="contact-info__actions">
-                <Button href={site.whatsapp} variant="primary" icon="whatsapp">
-                  WhatsApp us
+                <Button href={site.socials.instagram} variant="primary" icon="instagram">
+                  Instagram
+                </Button>
+                <Button href={site.socials.linkedin} variant="ghost" icon="linkedin">
+                  LinkedIn
                 </Button>
                 <Button href={site.mapUrl} variant="ghost" icon="pin">
                   Open in Maps

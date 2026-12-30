@@ -32,14 +32,18 @@ export default function BlindsTransition({
     const pin = pinRef.current
     const content = contentRef.current
     let frame = 0
+    let disposed = false
 
     const update = () => {
       frame = 0
+      if (disposed || !pin?.isConnected || !content?.isConnected) return
+      const next = nextRef.current
+      if (!next?.isConnected) return
+
       const vh = window.innerHeight
       // Pin once the bottom of the outgoing section reaches the screen bottom.
       pin.style.top = `${Math.min(0, vh - pin.offsetHeight)}px`
 
-      const next = nextRef.current
       const focus = next.querySelector(FOCUS_SELECTOR) || next
       const rect = focus.getBoundingClientRect()
       const focusCenter = rect.top + rect.height / 2
@@ -66,6 +70,7 @@ export default function BlindsTransition({
     update()
 
     return () => {
+      disposed = true
       cancelAnimationFrame(frame)
       observer.disconnect()
       window.removeEventListener('scroll', requestUpdate)

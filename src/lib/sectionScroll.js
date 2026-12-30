@@ -96,3 +96,18 @@ export async function scrollToSection(section, { smooth = true } = {}) {
     if (Math.abs(window.scrollY - corrected) > 24) applyScroll(corrected, false)
   }, 650)
 }
+
+export async function scrollToSectionById(id, { smooth = true } = {}) {
+  if (typeof window === 'undefined') return
+
+  const token = ++navToken
+
+  const target = document.getElementById(id)
+  if (!target) return
+
+  await waitForLayout()
+  if (token !== navToken) return
+
+  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset())
+  applyScroll(top, smooth)
+}

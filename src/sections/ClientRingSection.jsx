@@ -25,6 +25,7 @@ export default function ClientRingSection() {
   )
 
   const shownClients = clients
+  const hoveredClient = hovered === null ? null : shownClients[hovered]
 
   useEffect(() => {
     reducedMotion.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -290,11 +291,11 @@ export default function ClientRingSection() {
           </h2>
         </header>
         <div ref={ringRef} className="absolute top-1/2 left-1/2 size-0 [transform-style:preserve-3d]" aria-hidden="true">
-          {shownClients.map((client) => (
+          {shownClients.map((client, index) => (
             <div
-              className={`client-ring__card ${cardClass}${hovered === client.name ? ` ${hoverClass}` : ''}`}
-              key={client.name}
-              onPointerEnter={() => setHovered(client.name)}
+              className={`client-ring__card ${cardClass}${hovered === index ? ` ${hoverClass}` : ''}`}
+              key={`${client.name}-${index}`}
+              onPointerEnter={() => setHovered(index)}
               onPointerLeave={() => setHovered(null)}
             >
               <div className={faceClass}>
@@ -305,7 +306,7 @@ export default function ClientRingSection() {
                   loading="lazy"
                   decoding="async"
                   draggable="false"
-                  className="block h-auto max-w-full select-none"
+                  className="block h-auto max-h-[70%] max-w-[82%] select-none object-contain"
                 />
               </div>
               <div className={`${faceClass} [transform:rotateY(180deg)]`}>
@@ -316,7 +317,7 @@ export default function ClientRingSection() {
                   loading="lazy"
                   decoding="async"
                   draggable="false"
-                  className="block h-auto max-w-full select-none"
+                  className="block h-auto max-h-[70%] max-w-[82%] select-none object-contain"
                 />
               </div>
             </div>
@@ -330,15 +331,15 @@ export default function ClientRingSection() {
           000
         </p>
         <p
-          className={`absolute inset-x-0 bottom-[clamp(20px,6vh,56px)] z-3 m-0 text-center text-[clamp(15px,1.2vw,19px)] font-semibold text-[var(--paper)] ${hovered ? 'opacity-100' : 'opacity-[clamp(0,calc((var(--drop)_-_0.7)*4),1)]'}`}
+          className={`absolute inset-x-0 bottom-[clamp(20px,6vh,56px)] z-3 m-0 text-center text-[clamp(15px,1.2vw,19px)] font-semibold text-[var(--paper)] ${hoveredClient ? 'opacity-100' : 'opacity-[clamp(0,calc((var(--drop)_-_0.7)*4),1)]'}`}
           aria-hidden="true"
         >
-          {hovered ? (
+          {hoveredClient ? (
             <>
               <span className="mr-2.5 inline-block rounded-full border border-[color-mix(in_srgb,var(--paper)_25%,transparent)] px-2.5 py-1 text-[0.72em] font-medium text-[color-mix(in_srgb,var(--paper)_70%,transparent)]">
                 Client
               </span>{' '}
-              {hovered}
+              {hoveredClient.name}
             </>
           ) : (
             <em className="font-medium text-[color-mix(in_srgb,var(--paper)_55%,transparent)] not-italic [@media(hover:none)]:text-[0px] [@media(hover:none)]:after:content-['Drag_to_turn_it,_tap_a_logo_to_see_who_it_is'] [@media(hover:none)]:after:text-[clamp(15px,1.2vw,19px)]">

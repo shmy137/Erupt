@@ -17,16 +17,12 @@
   socials: {
     behance: 'https://www.behance.net/eruptcreativegroup',
     linkedin: 'https://www.linkedin.com/company/eruptcreativegroup',
-    instagram: 'https://www.instagram.com/eruptcreativegroup',
+    instagram: 'https://www.instagram.com/erupt_creative_group',
     dribbble: 'https://dribbble.com/eruptcreativegroup',
+    facebook : "https://www.facebook.com/Erupt-Advertisement",
   },
-  nav: [
-    { label: 'About', section: 'about' },
-    { label: 'Services', section: 'services' },
-    { label: 'Work', section: 'work' },
-    { label: 'Contact', section: 'contact' },
-  ],
-  cta: { label: 'Start a project', to: '/contact' },
+  
+  cta: { label: 'Start a project', to: '/#contact' },
 }
 
 export const pageMeta = {

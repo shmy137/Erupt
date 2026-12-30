@@ -191,7 +191,7 @@ export default function PillMarquee({
         <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 sm:px-8">
           <p
             ref={lineRef}
-            className="max-w-[900px] text-[clamp(2.4rem,5.2vw,5rem)] font-extrabold leading-[1] tracking-[-0.05em] text-[var(--paper)] [text-wrap:balance]"
+            className="about-statement max-w-[900px] text-[clamp(2rem,5.2vw,5rem)] font-extrabold leading-[1.08] tracking-[-0.05em] text-[var(--paper)] [text-wrap:balance]"
             aria-label={line}
           >
             {words.map((word, index) => {

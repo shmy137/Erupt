@@ -4,18 +4,25 @@ import Section from '../components/Section'
 import Diagram360 from '../components/Diagram360'
 import HighlightText from '../components/HighlightText'
 import RevealText from '../components/RevealText'
+import ContactSection from '../components/ContactSection'
 import EruptHero from '../sections/EruptHero'
 import AboutSection from '../sections/AboutSection'
 import WorkSection from '../sections/WorkSection'
 import ClientRingSection from '../sections/ClientRingSection'
 import TestimonialSection from '../sections/TestimonialSection'
-import { consumePendingSection, scrollToSection } from '../lib/sectionScroll'
+import { consumePendingSection, scrollToSection, scrollToSectionById } from '../lib/sectionScroll'
 import { pageMeta } from '../data/site'
 
 export default function Home() {
   useEffect(() => {
     const section = consumePendingSection()
     if (section) scrollToSection(section, { smooth: false })
+
+    if (window.location.hash === '#contact') {
+      const frame = window.requestAnimationFrame(() => scrollToSectionById('contact', { smooth: false }))
+      return () => window.cancelAnimationFrame(frame)
+    }
+    return undefined
   }, [])
 
   return (
@@ -53,6 +60,7 @@ export default function Home() {
         <WorkSection />
         <ClientRingSection />
         <TestimonialSection />
+        <ContactSection />
       </div>
     </>
   )

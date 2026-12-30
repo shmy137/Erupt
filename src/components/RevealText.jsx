@@ -33,8 +33,7 @@ export default function RevealText({ as: Tag = 'span', text, className = '' }) {
           scrollTrigger: {
             trigger: node,
             start: 'top 88%',
-            end: 'bottom top',
-            toggleActions: 'play reset play reset',
+            once: true,
           },
         },
       )
