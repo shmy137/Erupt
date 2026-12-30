@@ -124,7 +124,9 @@ function EruptHEro() {
   const targetOffsetsRef = useRef([]);
   const currentOffsetsRef = useRef([]);
   const pointerRef = useRef(null);
+  const rawPointerRef = useRef(null);
   const pressedRef = useRef(false);
+  const touchRef = useRef(false);
 
   const [viewport, setViewport] = useState(getViewport);
   const scattered = useMemo(() => createScatteredPoints(services.length), []);
@@ -215,12 +217,14 @@ function EruptHEro() {
         x: -(logoLayout.word.left - logoLayout.chevron.left),
       });
 
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: "+=1200",
-          scrub: 1,
+          end: coarse ? "+=2000" : "+=1200",
+          scrub: coarse ? 2 : 1,
           pin: true,
           anticipatePin: 1,
           onUpdate: (self) => {
@@ -385,9 +389,23 @@ function EruptHEro() {
       const base = positionsRef.current;
       const targets = targetOffsetsRef.current;
       const offsets = currentOffsetsRef.current;
-      const pointer = pointerRef.current;
-      const radius = pressedRef.current ? 150 : 110;
-      const push = pressedRef.current ? 42 : 28;
+      const touch = touchRef.current;
+      let pointer = pointerRef.current;
+      const rawPointer = rawPointerRef.current;
+
+      if (touch && pointer && rawPointer) {
+        pointer = {
+          x: pointer.x + (rawPointer.x - pointer.x) * 0.12,
+          y: pointer.y + (rawPointer.y - pointer.y) * 0.12,
+        };
+        pointerRef.current = pointer;
+      }
+
+      const radius = pressedRef.current
+        ? (touch ? 130 : 150)
+        : (touch ? 100 : 110);
+      const push = pressedRef.current ? (touch ? 28 : 42) : touch ? 20 : 28;
+      const ease = touch ? 0.055 : 0.18;
       const count = base.length;
 
       for (let i = 0; i < count; i += 1) {
@@ -409,8 +427,8 @@ function EruptHEro() {
 
         targets[i].x = target.x;
         targets[i].y = target.y;
-        offsets[i].x += (target.x - offsets[i].x) * 0.18;
-        offsets[i].y += (target.y - offsets[i].y) * 0.18;
+        offsets[i].x += (target.x - offsets[i].x) * ease;
+        offsets[i].y += (target.y - offsets[i].y) * ease;
 
         const node = nodeRefs.current[i];
         if (node) {
@@ -477,13 +495,21 @@ function EruptHEro() {
     const svg = svgRef.current;
     if (!section || !svg) return undefined;
 
+    touchRef.current = window.matchMedia("(pointer: coarse)").matches;
+
     const updatePointer = (event) => {
       const rect = svg.getBoundingClientRect();
-
-      pointerRef.current = {
+      const next = {
         x: (event.clientX - rect.left) * (viewport.width / rect.width),
         y: (event.clientY - rect.top) * (viewport.height / rect.height),
       };
+
+      touchRef.current = event.pointerType === "touch";
+      rawPointerRef.current = next;
+
+      if (!touchRef.current || !pointerRef.current) {
+        pointerRef.current = next;
+      }
     };
 
     const handleDown = (event) => {
@@ -497,6 +523,7 @@ function EruptHEro() {
 
     const handleLeave = () => {
       pointerRef.current = null;
+      rawPointerRef.current = null;
       pressedRef.current = false;
     };
 
