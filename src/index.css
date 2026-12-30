@@ -3463,7 +3463,7 @@ p {
 
 .tst__wall {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(22px, 3vw, 34px);
 }
 
@@ -3548,19 +3548,33 @@ p {
 
 @media (max-width: 560px) {
   .tst__wall {
-    grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 14px;
   }
 
   .tst__slot:nth-child(even) {
-    padding-top: 0;
+    padding-top: 14px;
   }
 
   .tst__slot:nth-child(odd) {
-    padding-inline: 6px;
+    padding-inline: 0;
   }
 
   .tst-note {
     min-height: 0;
+    padding: 22px 14px 16px;
+  }
+
+  .tst-note__quote {
+    font-size: 0.9rem;
+    line-height: 1.42;
+  }
+
+  .tst-note__name {
+    font-size: 1.15rem;
+  }
+
+  .tst-note__meta {
+    font-size: 10px;
+    overflow-wrap: anywhere;
   }
 }

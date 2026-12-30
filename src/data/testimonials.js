@@ -1,32 +1,23 @@
-// Placeholder testimonials — fictional names and companies.
-// Replace with real client quotes before launch.
 export const testimonials = [
   {
     quote:
-      'We arrived with a folder of half-ideas. We left with a brand language the whole company now uses without being told.',
-    name: 'Meera Krishnan',
-    role: 'Marketing Head',
-    company: 'Terra Kitchens',
+      'Excellent service and creative work! Erupt Marketing Agency has been doing a great job with our social media branding, designs, and content creation. Professional, supportive, and innovative team. Highly recommended!',
+    name: 'Dr Binoy UP',
+    role: 'Managing Director · BAMS, MD',
+    company: 'Anajal Ayurvedics',
   },
   {
     quote:
-      'Every deadline held. That sounds basic until you have worked with an agency where it is not.',
-    name: 'Arjun Pillai',
-    role: 'Founder',
-    company: 'Coastline Coffee',
+      'The work is truly amazing, and the quality is excellent. Everything came out just the way we wanted. The lighting and editing were done beautifully, and every change we asked for was handled perfectly. Their availability and support at any time made the experience even better. I am really happy with the work.',
+    name: 'CA Muhammed Safwan',
+    role: 'Managing Partner',
+    company: 'Astuto Solutions LLP',
   },
   {
     quote:
-      'They listen first, then push. The work that came back was sharper than anything we had asked for.',
-    name: 'Sara Thomas',
-    role: 'Communications Lead',
-    company: 'Verdia Health',
-  },
-  {
-    quote:
-      'One team for strategy, film and performance — nothing gets lost in the handoff anymore.',
-    name: 'Rohan Nair',
-    role: 'Product Manager',
-    company: 'LumenPay',
+      'We are extremely happy with the printing service. Every item was delivered right on schedule, with outstanding quality and a perfect finish. A reliable and professional team we would confidently recommend to anyone.',
+    name: 'Muhammad Shakhir',
+    role: 'Senior Salesman',
+    company: 'AL SAQR Radiant Ent. SPC',
   },
 ]
