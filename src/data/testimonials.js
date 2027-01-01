@@ -20,4 +20,13 @@ export const testimonials = [
     role: 'Senior Salesman',
     company: 'AL SAQR Radiant Ent. SPC',
   },
+  {
+    quote:
+      'Excellent work by Erupt Creative Group. Creative, professional, and delivered on time. The best choice for video and advertisement. Highly recommended!',
+    name: 'Munavvir Puthiya Purayil',
+    // role: 'Senior Salesman',
+    company: 'FIMUL GROUP',
+  },
 ]
+
+
